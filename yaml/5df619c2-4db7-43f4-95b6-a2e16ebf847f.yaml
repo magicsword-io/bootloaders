@@ -13,8 +13,8 @@ CVE:
 - CVE-2020-15707
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\ } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\ } }
   Description: This was provided by Alt Linux LTD and revoked Jul-20
   OperatingSystem: 64-bit
   Privileges: ''
@@ -53,6 +53,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - 5df619c2-4db7-43f4-95b6-a2e16ebf847f
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 1b909115a8d473e51328a87823bd621ce655dfae54fa2bfa72fdc0298611d6b8
+    flatSha256: cef9a1b433c4ed851ec0c373f7e1f19a2b8c306a821d114f177b14e8c070276f
+    flatSha1: null
+    filename: ''
+    vendor: Alt Linux LTD
+    description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+      CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+    dateOfAddition: '2020-07-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2020-07-01'
+  vendor: Alt Linux LTD
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  authenticodeSha256: 1b909115a8d473e51328a87823bd621ce655dfae54fa2bfa72fdc0298611d6b8
+  flatSha256: cef9a1b433c4ed851ec0c373f7e1f19a2b8c306a821d114f177b14e8c070276f
+  flatSha1: null

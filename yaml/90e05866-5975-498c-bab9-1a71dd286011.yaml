@@ -13,8 +13,8 @@ CVE:
 - CVE-2020-15707
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\ } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\ } }
   Description: This was provided by Intel Corporation and revoked Jul-20
   OperatingSystem: 64-bit
   Privileges: ''
@@ -53,6 +53,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - 90e05866-5975-498c-bab9-1a71dd286011
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: df02aab48387a9e1d4c65228089cb6abe196c8f4b396c7e4bbc395de136977f6
+    flatSha256: 6ae5984a47cce9129498e534db84f0fd33fe9aee2860462414416282eb0cf34a
+    flatSha1: null
+    filename: ''
+    vendor: Intel Corporation
+    description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+      CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+    dateOfAddition: '2020-07-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2020-07-01'
+  vendor: Intel Corporation
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  authenticodeSha256: df02aab48387a9e1d4c65228089cb6abe196c8f4b396c7e4bbc395de136977f6
+  flatSha256: 6ae5984a47cce9129498e534db84f0fd33fe9aee2860462414416282eb0cf34a
+  flatSha1: null

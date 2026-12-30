@@ -1,0 +1,65 @@
+Id: d1bce369-2e12-55e7-8993-9a79de19c18c
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 32-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: LenovoBT.efi
+  MachineType: 32-bit
+  SHA256: fd5f7516679c1e93b4dd43970531ec7a6af0ab3c7be78f50a56510826a23bf66
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: c631fae3e49c8ee83c0af1ae9e6f116a382e71a88d05618dcf49433e030f4476
+    MD5: null
+    SHA1: null
+  Company: Lenovo
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: CVE-2023-24932
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- LenovoBT.efi
+CVE:
+- CVE-2023-24932
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: c631fae3e49c8ee83c0af1ae9e6f116a382e71a88d05618dcf49433e030f4476
+    flatSha256: fd5f7516679c1e93b4dd43970531ec7a6af0ab3c7be78f50a56510826a23bf66
+    flatSha1: null
+    filename: LenovoBT.efi
+    vendor: Lenovo
+    description: CVE-2023-24932
+    dateOfAddition: '2024-03-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: ia32
+  dateOfAddition: '2024-03-01'
+  vendor: Lenovo
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2023-24932
+  authenticodeSha256: c631fae3e49c8ee83c0af1ae9e6f116a382e71a88d05618dcf49433e030f4476
+  flatSha256: fd5f7516679c1e93b4dd43970531ec7a6af0ab3c7be78f50a56510826a23bf66
+  flatSha1: null

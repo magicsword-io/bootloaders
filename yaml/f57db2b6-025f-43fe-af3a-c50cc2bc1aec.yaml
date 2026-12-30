@@ -13,8 +13,8 @@ CVE:
 - CVE-2020-15707
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\ } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\ } }
   Description: This was provided by Microsoft and revoked Jul-20
   OperatingSystem: 64-bit
   Privileges: ''
@@ -53,6 +53,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - f57db2b6-025f-43fe-af3a-c50cc2bc1aec
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 91971c1497bf8e5bc68439acc48d63ebb8faabfd764dcbe82f3ba977cac8cf6a
+    flatSha256: 2aec3e859816efa89af844d6dd8ccaea345a851cb23006d3c2928081352beb25
+    flatSha1: null
+    filename: ''
+    vendor: Microsoft
+    description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+      CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+    dateOfAddition: '2020-07-01'
+    signingAuthority: CN = Microsoft Windows Production PCA 2011
+  architecture: x64
+  dateOfAddition: '2020-07-01'
+  vendor: Microsoft
+  signingAuthority: CN = Microsoft Windows Production PCA 2011
+  description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  authenticodeSha256: 91971c1497bf8e5bc68439acc48d63ebb8faabfd764dcbe82f3ba977cac8cf6a
+  flatSha256: 2aec3e859816efa89af844d6dd8ccaea345a851cb23006d3c2928081352beb25
+  flatSha1: null

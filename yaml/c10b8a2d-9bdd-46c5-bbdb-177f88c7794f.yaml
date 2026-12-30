@@ -6,8 +6,8 @@ CVE:
 - N/A
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\mboot-official_arm64.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\mboot-official_arm64.efi } }
   Description: This was provided by vmware and revoked Aug-22
   OperatingSystem: 64-bit ARM
   Privileges: ''
@@ -46,6 +46,33 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - mboot-official_arm64.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: aarch64
+    authenticodeSha256: f4dc5a40d2a9dbdab210bae0c508e053ae986c4da42d68760a1655d6fbaec051
+    flatSha256: 8cc2b48c79fbf5654b28b7beec51a3266e4cbb4fbe3a84f843ea0957683a1e93
+    flatSha1: null
+    filename: mboot-official_arm64.efi
+    vendor: vmware
+    description: N/A
+    dateOfAddition: '2022-08-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: aarch64
+  dateOfAddition: '2022-08-01'
+  vendor: vmware
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: N/A
+  authenticodeSha256: f4dc5a40d2a9dbdab210bae0c508e053ae986c4da42d68760a1655d6fbaec051
+  flatSha256: 8cc2b48c79fbf5654b28b7beec51a3266e4cbb4fbe3a84f843ea0957683a1e93
+  flatSha1: null

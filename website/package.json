@@ -1,0 +1,15 @@
+{
+  "name": "bootloaders-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {"node": ">=22.19.0"},
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "dev": "npm run prepare:assets && astro dev",
+    "build": "npm run prepare:assets && astro build",
+    "preview": "astro preview",
+    "verify:build": "node scripts/verify-build.mjs"
+  },
+  "dependencies": {"astro": "7.3.2", "yaml": "2.9.1"}
+}

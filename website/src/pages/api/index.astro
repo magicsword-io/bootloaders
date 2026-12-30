@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import rev from '../../generated/revocations.json';
+const source=rev.source as any;
+const feeds=[
+['/api/bootloaders.json','Catalog JSON','Legacy record keys and stable IDs; nullable unknown digests.'],
+['/api/bootloaders.csv','Catalog CSV','Compatibility columns, including both raw and PE digest fields.'],
+['/api/drivers.json','Legacy drivers JSON alias','Same bootloader catalog for existing integrations.'],
+['/api/drivers.csv','Legacy drivers CSV alias','Same bootloader CSV for existing integrations.'],
+['/api/catalog.json','Compact catalog index','Search metadata and separately typed digests.'],
+['/api/revocations.json','Revocation metadata','Pinned source, certificate and security-version metadata.'],
+['/api/hashes/flat-sha256.txt','Raw SHA-256','Full-file hashes; no unknown or inferred values.'],
+['/api/hashes/pe-authenticode-sha256.txt','PE Authenticode SHA-256','Separate PE image digests.'],
+];
+---
+<Base title="API and export formats | Bootloaders.io">
+<section class="page-intro"><p class="eyebrow">DEVELOPER RESOURCES</p><h1>Data, not guesswork.</h1><p class="intro">Static, deterministic exports for defensive inventory, monitoring and research. No API key required. Record IDs and legacy JSON/CSV routes are retained.</p></section>
+<section class="panel"><h2>Available feeds</h2><div class="feed-list">{feeds.map(([url,label,desc])=><div><div><h3>{label}</h3><code>{url}</code><p class="muted">{desc}</p></div><a class="secondary" href={url} download>Download ↓</a></div>)}</div></section>
+<section class="panel data-panel"><h2>Data semantics</h2><ul class="ref-list"><li><strong>KnownVulnerableSamples.SHA256</strong> is the raw full-file SHA-256. Unknown or unavailable values are null in JSON and empty in CSV. Raw SHA-1 and MD5, where available, remain separately typed.</li><li><strong>KnownVulnerableSamples.Authentihash.SHA256</strong> identifies a PE Authenticode digest. Never substitute it for a raw file hash.</li><li><strong>Revocation</strong> represents upstream source metadata; classification is not proof of exploitation.</li><li>Legacy command fields remain structurally present but executable command examples are not republished in these exports.</li></ul></section>
+<section class="panel data-panel"><h2>Provenance &amp; licensing</h2><p>The catalog originates from the community-maintained <a href="https://github.com/magicsword-io/bootloaders">Bootloaders repository</a>. {source?.release?'Pinned upstream revision: '+source.release+'.':'Current upstream metadata is not yet packaged in this build.'}</p><p>Microsoft Secure Boot Objects data retains its original upstream license and attribution. <a href={source?.licenseUrl||'https://github.com/microsoft/secureboot_objects'}>Upstream license ↗</a> · <a href="/api/UPSTREAM-LICENSE.txt">Bundled upstream license ↓</a> · <a href="/revocations/">Source evidence ↗</a></p></section>
+</Base>

@@ -6,8 +6,8 @@ CVE:
 - Black Lotus Microsoft Windows 8.1
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\bootmgfw.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\bootmgfw.efi } }
   Description: This was provided by Microsoft and revoked May-23
   OperatingSystem: 64-bit
   Privileges: ''
@@ -33,7 +33,7 @@ KnownVulnerableSamples:
     SHA1: f8f7d3c1f985120b648ab2d7daedeb98ed618189
     SHA256: 16598ee39b716ed9e4765a44abf86906c9b25c25abf631cc78ece6f7211b0365
   Company: Microsoft Corporation
-  Copyright: "\xA9 Microsoft Corporation. All rights reserved."
+  Copyright: © Microsoft Corporation. All rights reserved.
   CreationTimestamp: '2015-08-06 12:01:48'
   Date: ''
   Description: Boot Manager
@@ -49,7 +49,7 @@ KnownVulnerableSamples:
   MagicHeader: 50 45 0 0
   OriginalFilename: bootmgr.exe
   PDBPath: ''
-  Product: "Microsoft\xAE Windows\xAE Operating System"
+  Product: Microsoft® Windows® Operating System
   ProductVersion: 6.3.9600.18006
   Publisher: ''
   RichPEHeaderHash:
@@ -114,6 +114,33 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - bootmgfw.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 16598ee39b716ed9e4765a44abf86906c9b25c25abf631cc78ece6f7211b0365
+    flatSha256: 0e93c368f8177bc0fe1a09d79b897a94286f3c374a18a40522c3358cb627d7e2
+    flatSha1: null
+    filename: bootmgfw.efi
+    vendor: Microsoft
+    description: Black Lotus Microsoft Windows 8.1
+    dateOfAddition: '2023-05-01'
+    signingAuthority: CN = Microsoft Windows Production PCA 2011
+  architecture: x64
+  dateOfAddition: '2023-05-01'
+  vendor: Microsoft
+  signingAuthority: CN = Microsoft Windows Production PCA 2011
+  description: Black Lotus Microsoft Windows 8.1
+  authenticodeSha256: 16598ee39b716ed9e4765a44abf86906c9b25c25abf631cc78ece6f7211b0365
+  flatSha256: 0e93c368f8177bc0fe1a09d79b897a94286f3c374a18a40522c3358cb627d7e2
+  flatSha1: null

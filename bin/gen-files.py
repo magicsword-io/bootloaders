@@ -2,14 +2,18 @@ import yaml
 import os
 from datetime import date
 import hashlib
+import argparse
+import re
 
 path_to_yml = "../yaml"
 path_to_yml = os.path.join(os.path.dirname(os.path.realpath(__file__)), path_to_yml)
 
 def yield_next_rule_file_path(path_to_yml: str) -> str:
-        for root, _, files in os.walk(path_to_yml):
-            for file in files:
-                yield os.path.join(root, file)
+        for root, dirs, files in os.walk(path_to_yml):
+            dirs.sort()
+            for file in sorted(files):
+                if file.endswith(".yaml"):
+                    yield os.path.join(root, file)
 
 def get_yaml_part(file_path: str, part_name: str):
         yaml_dicts = get_yaml(file_path)
@@ -43,128 +47,55 @@ def gen_names_list():
 
     return names_list
 
-def gen_hashes_lists(category_):
-    """
-        Generates lists of hashes
-    """
-    md5_list = []
-    sha1_list = []
-    sha256_list = []
-    for file in yield_next_rule_file_path(path_to_yml):
-        category = get_yaml_part(file_path=file, part_name="Category")
-        if category_.lower() == category.lower():
-            known_vuln_samples = get_yaml_part(file_path=file, part_name="KnownVulnerableSamples")
-            if known_vuln_samples:
-                for i in known_vuln_samples:
-                    if 'MD5' in i:
-                        if i['MD5'] != "-":
-                            md5_list.append(i['MD5'])
-                    if 'SHA1' in i:
-                        if i['SHA1'] != "-":
-                            sha1_list.append(i['SHA1'])
-                    if 'SHA256' in i:
-                        if i['SHA256'] != "-":
-                            sha256_list.append(i['SHA256'])
-    
-    # Remove leading and trailing spaces as well as any duplicates
-    md5_list = list(filter(None,list(set([i.lstrip().strip().lower() for i in md5_list]))))
-    sha1_list = list(filter(None,list(set([i.lstrip().strip().lower() for i in sha1_list]))))
-    sha256_list = list(filter(None,list(set([i.lstrip().strip().lower() for i in sha256_list]))))
+def normalize_digest_list(values, length):
+    """Exclude absent values and reject accidental algorithm mixing."""
+    normalized = set()
+    for value in values:
+        if value in (None, '', '-'):
+            continue
+        if not isinstance(value, str) or not re.fullmatch(r'[0-9a-fA-F]{' + str(length) + '}', value.strip()):
+            raise ValueError(f'Invalid digest in {length}-hex hash export')
+        normalized.add(value.strip().lower())
+    return sorted(normalized)
 
-    return md5_list, sha1_list, sha256_list
+
+def _gen_digest_lists(category_, authenticode=False):
+    buckets = {key: [] for key in ('MD5', 'SHA1', 'SHA256')}
+    for file in yield_next_rule_file_path(path_to_yml):
+        for doc in get_yaml(file):
+            if doc.get('Category', '').lower() != category_.lower():
+                continue
+            for sample in doc.get('KnownVulnerableSamples', []):
+                hashes = sample.get('Authentihash', {}) if authenticode else sample
+                for key in buckets:
+                    buckets[key].append(hashes.get(key))
+    return tuple(normalize_digest_list(buckets[k], n) for k, n in (('MD5', 32), ('SHA1', 40), ('SHA256', 64)))
+
+
+def gen_hashes_lists(category_):
+    return _gen_digest_lists(category_)
+
 
 def gen_authentihash_lists(category_):
-    """
-        Generates lists of authentihash
-    """
-    authentihash_md5_list = []
-    authentihash_sha1_list = []
-    authentihash_sha256_list = []
-    for file in yield_next_rule_file_path(path_to_yml):
-        known_vuln_samples = get_yaml_part(file_path=file, part_name="KnownVulnerableSamples")
-        category = get_yaml_part(file_path=file, part_name="Category")
-        if category_.lower() == category.lower():
-            if known_vuln_samples:
-                for i in known_vuln_samples:
-                    if 'Authentihash' in i:
-                        for key, value in i['Authentihash'].items():
-                            if key == "MD5" and value != "-":
-                                authentihash_md5_list.append(value)
-                            if key == "SHA1" and value != "-":
-                                if i['SHA1'] != "-":
-                                    authentihash_sha1_list.append(value)
-                            if key == "SHA256" and value != "-":
-                                if i['SHA256'] != "-":
-                                    authentihash_sha256_list.append(value)
-    
-    # Remove leading and trailing spaces as well as any duplicates
-    authentihash_md5_list = list(set([i.lstrip().strip().lower() for i in authentihash_md5_list]))
-    authentihash_sha1_list = list(set([i.lstrip().strip().lower() for i in authentihash_sha1_list]))
-    authentihash_sha256_list = list(set([i.lstrip().strip().lower() for i in authentihash_sha256_list]))
+    return _gen_digest_lists(category_, authenticode=True)
 
-    return authentihash_md5_list, authentihash_sha1_list, authentihash_sha256_list
 
 def gen_hashes_files(md5_list, sha1_list, sha256_list, name):
-    """
-        Generates hash samples files
-    """
-    directory = 'detections/hashes/'
-    os.makedirs(directory, exist_ok=True)  # Create the directory if it doesn't exist
-    
-    if md5_list:
-        with open(f'detections/hashes/{name}.md5', 'w') as f: 
-            for i in md5_list:
-                if i != "-":
-                    f.write(i + "\n")
-    
-    if sha1_list:
-        with open(f'detections/hashes/{name}.sha1', 'w') as f: 
-            for i in sha1_list:
-                if i != "-":
-                    f.write(i + "\n")
-    
-    if sha256_list:
-        with open(f'detections/hashes/{name}.sha256', 'w') as f:
-            for i in sha256_list:
-                if i != "-":
-                    f.write(i + "\n")
+    directory = 'detections/hashes'
+    os.makedirs(directory, exist_ok=True)
+    all_hashes = sorted(set(md5_list + sha1_list + sha256_list))
+    for extension, digests in (('md5', md5_list), ('sha1', sha1_list), ('sha256', sha256_list), ('all', all_hashes)):
+        outfile = os.path.join(directory, f'{name}.{extension}')
+        if digests:
+            with open(outfile, 'w', encoding='utf-8') as out:
+                out.write('\n'.join(digests) + '\n')
+        elif os.path.exists(outfile):
+            os.remove(outfile)
 
-    all_hashes = list(set(md5_list + sha1_list + sha256_list))
-    if all_hashes:
-        with open(f'detections/hashes/{name}.all', 'w') as f:
-            for i in all_hashes:
-                if i != "-":
-                    f.write(i + "\n")
 
-def gen_authentihash_file(authentihash_md5_list, authentihash_sha1_list, authentihash_sha256_list, name):
-    """
-        Generates hash samples files
-    """
-    
-    if authentihash_md5_list:
-        with open(f'detections/hashes/{name}.md5', 'w') as f: 
-            for i in authentihash_md5_list:
-                if i != "-":
-                    f.write(i + "\n")
-    
-    if authentihash_sha1_list:
-        with open(f'detections/hashes/{name}.sha1', 'w') as f: 
-            for i in authentihash_sha1_list:
-                if i != "-":
-                    f.write(i + "\n")
-    
-    if authentihash_sha256_list:
-        with open(f'detections/hashes/{name}.sha256', 'w') as f:
-            for i in authentihash_sha256_list:
-                if i != "-":
-                    f.write(i + "\n")
+def gen_authentihash_file(md5s, sha1s, sha256s, name):
+    gen_hashes_files(md5s, sha1s, sha256s, name)
 
-    all_hashes = list(set(authentihash_md5_list + authentihash_sha1_list + authentihash_sha256_list))
-    if all_hashes:
-        with open(f'detections/hashes/{name}.all', 'w') as f:
-            for i in all_hashes:
-                if i != "-":
-                    f.write(i + "\n")
 
 def gen_sysmon_bootloader_load_config(md5_list, sha1_list, sha256_list, name, rule_group_name):
     """
@@ -382,7 +313,9 @@ def gen_clamav_hash_list():
 
 if __name__ == "__main__":
     
-    # GOOTS LOVER
+    parser = argparse.ArgumentParser(description="Generate local review metadata and hash artifacts")
+    parser.add_argument("--metadata-only", action="store_true", help="Skip legacy binary-derived and Sysmon/Sigma artifacts")
+    args = parser.parse_args()
 
     print("[+] Generating hash lists...")
     md5_list_boots, sha1_list_boots, sha256_list_boots = gen_hashes_lists("Revoked Bootloaders")
@@ -401,7 +334,8 @@ if __name__ == "__main__":
     gen_hashes_files(md5_list_boots, sha1_list_boots, sha256_list_boots, "samples_boots")
     gen_hashes_files(md5_list_vulnerable, sha1_list_vulnerable, sha256_list_vulnerable, "samples_vulnerable")
     gen_hashes_files(md5_list_malicious, sha1_list_malicious, sha256_list_malicious, "samples_malicious")
-    gen_clamav_hash_list()
+    if not args.metadata_only:
+        gen_clamav_hash_list()
 
     print("[+] Generating authentihash samples...")
     # authentihash_samples
@@ -409,6 +343,9 @@ if __name__ == "__main__":
     gen_authentihash_file(authentihash_md5_list_vulnerable, authentihash_sha1_list_vulnerable, authentihash_sha256_list_vulnerable, "authentihash_samples_vulnerable")
     gen_authentihash_file(authentihash_md5_list_malicious, authentihash_sha1_list_malicious, authentihash_sha256_list_malicious, "authentihash_samples_malicious")
     
+    if args.metadata_only:
+        raise SystemExit(0)
+
     print("[+] Generating Sysmon configurations...")
     # sysmon_config_vulnerable_hashes
     gen_sysmon_bootloader_load_config(md5_list_vulnerable, sha1_list_vulnerable, sha256_list_vulnerable, "sysmon_config_vulnerable_hashes", "Vulnerable bootloader Load")

@@ -13,8 +13,8 @@ CVE:
 - CVE-2020-15707
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\ } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\ } }
   Description: This was provided by Alt Linux LTD and revoked Jul-20
   OperatingSystem: 64-bit
   Privileges: ''
@@ -49,10 +49,53 @@ KnownVulnerableSamples:
   SHA1: ''
   SHA256: 5C39F0E5E0E7FA3BE05090813B13D161ACAF48494FDE6233B452C416D29CDDBE
   Signature: ''
+- Filename: BOOTX64.EFI
+  MachineType: 64-bit
+  SHA256: 0dd832075d552da3d29b1ef471fc23b47c0d54b9fd1541935b23f1c5813da08c
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: c452ab846073df5ace25cca64d6b7a09d906308a1a65eb5240e3c4ebcaa9cc0c
+    MD5: null
+    SHA1: null
+  Company: Alt Linux LTD
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
 MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - bf8069da-0ffc-463d-b17c-3e0ee49d0585
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: c452ab846073df5ace25cca64d6b7a09d906308a1a65eb5240e3c4ebcaa9cc0c
+    flatSha256: 0dd832075d552da3d29b1ef471fc23b47c0d54b9fd1541935b23f1c5813da08c
+    flatSha1: null
+    filename: BOOTX64.EFI
+    vendor: Alt Linux LTD
+    description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+      CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+    dateOfAddition: '2020-07-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2020-07-01'
+  vendor: Alt Linux LTD
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  authenticodeSha256: c452ab846073df5ace25cca64d6b7a09d906308a1a65eb5240e3c4ebcaa9cc0c
+  flatSha256: 0dd832075d552da3d29b1ef471fc23b47c0d54b9fd1541935b23f1c5813da08c
+  flatSha1: null

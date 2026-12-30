@@ -6,8 +6,8 @@ CVE:
 - CVE-2022-34302
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\shdloader.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\shdloader.efi } }
   Description: This was provided by New Horizon Datasys Inc and revoked Aug-22
   OperatingSystem: 64-bit
   Privileges: ''
@@ -110,6 +110,33 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - shdloader.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: c55be4a2a6ac574a9d46f1e1c54cac29d29dcd7b9040389e7157bb32c4591c4c
+    flatSha256: c3d65e174d47d3772cb431ea599bba76b8670bfaa51081895796432e2ef6461f
+    flatSha1: null
+    filename: shdloader.efi
+    vendor: New Horizon Datasys Inc
+    description: CVE-2022-34302
+    dateOfAddition: '2022-08-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2022-08-01'
+  vendor: New Horizon Datasys Inc
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2022-34302
+  authenticodeSha256: c55be4a2a6ac574a9d46f1e1c54cac29d29dcd7b9040389e7157bb32c4591c4c
+  flatSha256: c3d65e174d47d3772cb431ea599bba76b8670bfaa51081895796432e2ef6461f
+  flatSha1: null

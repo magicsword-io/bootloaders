@@ -1,0 +1,64 @@
+Id: 1ece55b8-5c01-58b6-9f10-43f7d5cecc9f
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: fde_ld0-efi64-production.efi
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: b92af298dc08049b78c77492d6551b710cd72aada3d77be54609e43278ef6e4d
+    MD5: null
+    SHA1: null
+  Company: Kaspersky
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- fde_ld0-efi64-production.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: b92af298dc08049b78c77492d6551b710cd72aada3d77be54609e43278ef6e4d
+    flatSha256: null
+    flatSha1: null
+    filename: fde_ld0-efi64-production.efi
+    vendor: Kaspersky
+    description: ''
+    dateOfAddition: '2018-06-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2018-06-01'
+  vendor: Kaspersky
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: b92af298dc08049b78c77492d6551b710cd72aada3d77be54609e43278ef6e4d
+  flatSha256: null
+  flatSha1: null

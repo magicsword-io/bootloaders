@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import entries from '../../generated/catalog.json';
+const groups=Object.entries(entries.reduce<Record<string,typeof entries>>((acc,e)=>{const key=e.name[0]?.toUpperCase()||'#';(acc[key]||=[]).push(e);return acc;},{})).sort(([a],[b])=>a.localeCompare(b));
+---
+<Base title="All bootloader records | Bootloaders.io">
+<section class="page-intro"><p class="eyebrow">STATIC DIRECTORY</p><h1>All image records.</h1><p class="intro">{entries.length} stable record IDs. This directory is available without JavaScript. Each record retains its source evidence.</p><a href="/search/" class="primary">Interactive search →</a></section>
+<div class="group-nav">{groups.map(([group])=><a href={'#group-'+encodeURIComponent(group)}>{group}</a>)}</div>
+{groups.map(([group,records])=><section class="directory-group" id={'group-'+encodeURIComponent(group)}><h2>{group} <small>{records.length}</small></h2><ul class="directory">{records.sort((a,b)=>a.name.localeCompare(b.name)).map(e=><li><a href={'/bootloaders/'+e.id+'/'} class="file-link">{e.name}</a><span class="muted">{e.vendor||'Vendor not recorded'} · {e.architecture}</span><Badge label={e.classification}/><span class="mono muted">{e.date}</span></li>)}</ul></section>)}
+</Base>

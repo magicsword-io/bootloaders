@@ -1,0 +1,64 @@
+Id: e64c4f75-e851-54dc-b4f7-d4bc9aa17187
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 32-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: bootia32.efi
+  MachineType: 32-bit
+  SHA256: null
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: 306628fa5477305728ba4a467de7d0387a54f569d3769fce5e75ec89d28d1593
+    MD5: null
+    SHA1: null
+  Company: Microsoft
+  Publisher: CN = Microsoft Windows Production PCA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- bootia32.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: 306628fa5477305728ba4a467de7d0387a54f569d3769fce5e75ec89d28d1593
+    flatSha256: null
+    flatSha1: null
+    filename: bootia32.efi
+    vendor: Microsoft
+    description: ''
+    dateOfAddition: '2018-04-01'
+    signingAuthority: CN = Microsoft Windows Production PCA 2011
+  architecture: ia32
+  dateOfAddition: '2018-04-01'
+  vendor: Microsoft
+  signingAuthority: CN = Microsoft Windows Production PCA 2011
+  description: ''
+  authenticodeSha256: 306628fa5477305728ba4a467de7d0387a54f569d3769fce5e75ec89d28d1593
+  flatSha256: null
+  flatSha1: null

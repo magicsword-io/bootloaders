@@ -1,0 +1,5 @@
+---
+const {label}=Astro.props;
+const key=label==='Revoked image'?'revoked':label==='Malicious'?'malicious':label==='Vulnerable'?'vulnerable':'neutral';
+---
+<span class:list={['badge',key]}><i aria-hidden="true"></i>{label}</span>

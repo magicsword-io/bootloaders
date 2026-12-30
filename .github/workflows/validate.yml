@@ -1,26 +1,38 @@
-name: Validate YAMLs
-
-on: 
+name: Validate catalog and review build
+on:
   push:
-    branches:
-      - "*"
+    branches: ['*']
   pull_request:
     branches: [main]
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  validate-yaml:
+  validate-catalog:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-      with:
-        submodules: true
-    - name: Set up Python 3.11
-      uses: actions/setup-python@v4.5.0
-      with:
-        python-version: 3.11
-    - name: Install Poetry
-      run: curl -sSL https://install.python-poetry.org | python -
-    - name: Install dependencies with Poetry
-      run: poetry install
-    - name: Run YAML Checks
-      run: poetry run python bin/validate.py -v
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install PyYAML==6.0.2 Jinja2==3.1.6 jsonschema==4.23.0
+      - run: python bin/validate.py
+      - run: python -m unittest discover -s tests -v
+      - run: python bin/site.py -o review/legacy
+      - run: python bin/gen-files.py --metadata-only
+  validate-astro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --prefix website
+      - run: npm run build --prefix website
+      - run: npm run verify:build --prefix website

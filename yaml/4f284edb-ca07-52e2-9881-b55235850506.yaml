@@ -1,0 +1,64 @@
+Id: 4f284edb-ca07-52e2-9881-b55235850506
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: Dtbios-efi64-70.17.efi
+  MachineType: 64-bit
+  SHA256: 1ba53a168ea9f0c2835bbd11ec1dd4dcae9d8c9312f8ffee1362359844674870
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: 9d7e7174c281c6526b44c632baa8c3320add0c77dc90778cc148938829f45e5e
+    MD5: null
+    SHA1: null
+  Company: DT Research Inc
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- Dtbios-efi64-70.17.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 9d7e7174c281c6526b44c632baa8c3320add0c77dc90778cc148938829f45e5e
+    flatSha256: 1ba53a168ea9f0c2835bbd11ec1dd4dcae9d8c9312f8ffee1362359844674870
+    flatSha1: null
+    filename: Dtbios-efi64-70.17.efi
+    vendor: DT Research Inc
+    description: ''
+    dateOfAddition: '2025-05-07'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2025-05-07'
+  vendor: DT Research Inc
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: 9d7e7174c281c6526b44c632baa8c3320add0c77dc90778cc148938829f45e5e
+  flatSha256: 1ba53a168ea9f0c2835bbd11ec1dd4dcae9d8c9312f8ffee1362359844674870
+  flatSha1: null

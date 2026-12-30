@@ -13,9 +13,8 @@ CVE:
 - CVE-2021-20233
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\shim-0.8-0ubuntu2/shim64-bit.efi }
-    }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\shim-0.8-0ubuntu2/shim64-bit.efi } }
   Description: This was provided by Canonical Ltd and revoked Apr-21
   OperatingSystem: 64-bit
   Privileges: ''
@@ -27,9 +26,9 @@ Detection:
 Id: eff3ed05-f849-4ea0-9f4f-1af40e48c368
 KnownVulnerableSamples:
 - Authentihash:
-    MD5: e5569162d84d9553c5cb32345e717a9e
-    SHA1: 64a3960e247176d3389e64a2a61a3be0782dde88
-    SHA256: e6ed1aaa082e63c15be118462ad2d14cee3bd9cdd81db5c8801b33ade2183d50
+    SHA256: 47b31a1c7867644b2ee8093b2d5fbe21e21f77c1617a2c08812f57ace0850e9f
+    MD5: null
+    SHA1: null
   Company: ''
   Copyright: ''
   CreationTimestamp: '1970-01-09 20:05:41'
@@ -83,10 +82,43 @@ KnownVulnerableSamples:
       Virtual Size: '0x161e0'
   Signature: ''
   Signatures: {}
+  LegacyAuthentihash:
+    MD5: e5569162d84d9553c5cb32345e717a9e
+    SHA1: 64a3960e247176d3389e64a2a61a3be0782dde88
+    SHA256: e6ed1aaa082e63c15be118462ad2d14cee3bd9cdd81db5c8801b33ade2183d50
 MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - shim-0.8-0ubuntu2/shim64-bit.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 47b31a1c7867644b2ee8093b2d5fbe21e21f77c1617a2c08812f57ace0850e9f
+    flatSha256: 45ec69179be0f20088f10be909fc8b6104f85607db0a556482fee9384eb4d52b
+    flatSha1: null
+    filename: shim-0.8-0ubuntu2/shim64-bit.efi
+    vendor: Canonical Ltd
+    description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+      CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+    dateOfAddition: '2021-04-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2021-04-01'
+  vendor: Canonical Ltd
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+    CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+  authenticodeSha256: 47b31a1c7867644b2ee8093b2d5fbe21e21f77c1617a2c08812f57ace0850e9f
+  flatSha256: 45ec69179be0f20088f10be909fc8b6104f85607db0a556482fee9384eb4d52b
+  flatSha1: null

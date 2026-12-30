@@ -1,0 +1,67 @@
+Id: b0594cc3-af2b-5deb-996f-4887ffc28ae8
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: bootX64.efi
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: 1d18df4b15d3bc3dffa1777a557075210dd0c53b
+  Authentihash:
+    SHA256: ae75f0d82ba3df824fbfc69340cc3b4d66c598373b1ab54cdb6c8bfd83a6b961
+    MD5: null
+    SHA1: null
+  Company: Spyrus
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: Uploaded to VirusTotal as a part of ZIP archive named spyrus.zip which
+    contains files related to WTGCreator software in version V4.2
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- bootX64.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: ae75f0d82ba3df824fbfc69340cc3b4d66c598373b1ab54cdb6c8bfd83a6b961
+    flatSha256: null
+    flatSha1: 1d18df4b15d3bc3dffa1777a557075210dd0c53b
+    filename: bootX64.efi
+    vendor: Spyrus
+    description: Uploaded to VirusTotal as a part of ZIP archive named spyrus.zip
+      which contains files related to WTGCreator software in version V4.2
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: Spyrus
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: Uploaded to VirusTotal as a part of ZIP archive named spyrus.zip which
+    contains files related to WTGCreator software in version V4.2
+  authenticodeSha256: ae75f0d82ba3df824fbfc69340cc3b4d66c598373b1ab54cdb6c8bfd83a6b961
+  flatSha256: null
+  flatSha1: 1d18df4b15d3bc3dffa1777a557075210dd0c53b

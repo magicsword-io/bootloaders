@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Defensive resources | Bootloaders.io"><section class="page-intro"><p class="eyebrow">DETECT &amp; DEFEND</p><h1>Put evidence to work.</h1><p class="intro">Use the catalog to support inventory and monitoring. Revocations are not a blanket classification of maliciousness, and a digest feed is not itself a validated enforcement policy.</p></section>
+<div class="resource-grid">
+<a class="resource-card" href="/api/hashes/flat-sha256.txt" download><span class="filter-label">DOWNLOAD / TXT</span><h3>Raw SHA-256 feed</h3><p>A deduplicated list of known full-file SHA-256 values only. Missing values are excluded.</p><span class="arrow">Download →</span></a>
+<a class="resource-card" href="/api/hashes/pe-authenticode-sha256.txt" download><span class="filter-label">DOWNLOAD / TXT</span><h3>PE Authenticode SHA-256 feed</h3><p>Separately typed PE image digests. Use only with matching tooling and verification semantics.</p><span class="arrow">Download →</span></a>
+<a class="resource-card" href="/api/"><span class="filter-label">STRUCTURED DATA</span><h3>Catalog JSON &amp; CSV</h3><p>Record provenance and digest types for correlation with your organization's approved telemetry.</p><span class="arrow">Explore exports →</span></a>
+</div>
+<section class="panel data-panel"><h2>Existing project resources</h2><p>Historical monitoring and detection resources remain available for review in the public repository. Validate compatibility and evidence types before using them in your environment.</p><ul class="ref-list"><li><a href="https://github.com/magicsword-io/bootloaders/tree/main/detections/sysmon">Sysmon configurations ↗</a></li><li><a href="https://github.com/magicsword-io/bootloaders/tree/main/detections/yara">YARA detection definitions ↗</a></li><li><a href="https://github.com/magicsword-io/bootloaders/tree/main/detections/hashes">Historical hash files ↗</a></li></ul></section>
+<section class="panel data-panel"><h2>Official guidance</h2><ul class="ref-list"><li><a href="https://uefi.org/revocationlistfile">UEFI Forum revocation list source ↗</a></li><li><a href="https://github.com/microsoft/secureboot_objects">Microsoft Secure Boot Objects ↗</a></li><li><a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates">Microsoft Secure Boot certificate updates ↗</a></li></ul></section>
+</Base>

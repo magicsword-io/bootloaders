@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import rev from '../../generated/revocations.json';
+import entries from '../../generated/catalog.json';
+const source=rev.source as any;const certs=rev.certificates as any[];const svns=rev.svns as any[];
+const raw=entries.filter(x=>x.fileHashes.length).length;
+const pe=entries.filter(x=>x.peHashes.length).length;
+---
+<Base title="Revocation intelligence | Bootloaders.io">
+<section class="page-intro"><p class="eyebrow">SOURCE &amp; TRUST INTELLIGENCE</p><h1>Revocation evidence.</h1><p class="intro">The Secure Boot forbidden signature database covers more than individual image hashes. Understand each type of revocation independently before applying a security decision.</p></section>
+<div class="source-panel panel"><div><p class="eyebrow">AUTHORITATIVE SOURCE</p><h2>Microsoft Secure Boot Objects</h2><p>The UEFI Forum now directs readers to Microsoft's repository for the canonical Secure Boot objects and revocation information.</p><div class="hero-actions"><a class="secondary" href="https://github.com/microsoft/secureboot_objects">Upstream repository ↗</a><a class="secondary" href="https://uefi.org/revocationlistfile">UEFI Forum ↗</a></div></div><dl class="kv"><dt>Catalog source</dt><dd>{source?.release||'Legacy snapshot'}</dd><dt>Source images</dt><dd>{rev.imageCount||'Unavailable'}</dd><dt>License</dt><dd>{source?.license||'See upstream'}</dd><dt>Source file</dt><dd>{source?.sourceUrl?<a href={source.sourceUrl}>Pinned upstream metadata ↗</a>:'Not pinned'}</dd></dl></div>
+<div class="resource-grid rev-types">
+<div class="resource-card"><span class="filter-label">01 / IMAGE DIGESTS</span><strong>{pe}</strong><h3>PE digest evidence</h3><p>Records with a PE Authenticode digest; {raw} catalog records include raw file SHA-256 evidence. These types are not interchangeable.</p><a href="/search/">Browse image catalog →</a></div>
+<div class="resource-card"><span class="filter-label">02 / CERTIFICATES</span><strong>{certs.length}</strong><h3>Certificate revocations</h3><p>Trust decisions for signing certificates, separate from file-level indicators.</p></div>
+<div class="resource-card"><span class="filter-label">03 / SECURITY VERSION</span><strong>{svns.length}</strong><h3>Version revocations</h3><p>Boot component security-version metadata, not a set of file hashes.</p></div>
+</div>
+<section class="panel data-panel"><p class="eyebrow">CERTIFICATE INTELLIGENCE</p><h2>Certificate revocations</h2>{certs.length?<div class="item-list">{certs.map(c=><div><h3>{c.subjectName||'Certificate revocation'}</h3><p>{c.description||'Source certificate metadata'}</p><small class="muted">Added {c.dateOfAddition||'Unknown'}</small></div>)}</div>:<p class="muted">No pinned certificate source data available yet.</p>}</section>
+<section class="panel data-panel"><p class="eyebrow">SECURITY VERSION INTELLIGENCE</p><h2>Security-version revocations</h2>{svns.length?<div class="item-list">{svns.map(s=><div><h3>{s.filename||'Boot component'}</h3><p>{s.description||'Source security-version record'}</p><small class="muted">Last changed {s.dateOfLastChange||'Unknown'} · Refer to the official upstream source for version-policy details.</small></div>)}</div>:<p class="muted">No pinned security-version source data available yet.</p>}</section>
+<div class="notice">The catalog describes published source evidence, not the current trust state of an individual endpoint. Review vendor guidance and validate approved updates on representative systems before rollout.</div>
+</Base>
