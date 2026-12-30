@@ -1,0 +1,64 @@
+Id: 1861facf-609b-5132-bf5c-7c4a5e609e7f
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: ''
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: 8a402afcd3c23d9253bbea08576113c63e448ad0
+  Authentihash:
+    SHA256: a0de9333442c1bf9349a460141ae5e80f911955c6506040fa3d021bf6c1ae3e4
+    MD5: null
+    SHA1: null
+  Company: WhiteCanyon/blancco
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: part of ISO image named wd-enterprise-dongle.iso
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- 1861facf-609b-5132-bf5c-7c4a5e609e7f
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: a0de9333442c1bf9349a460141ae5e80f911955c6506040fa3d021bf6c1ae3e4
+    flatSha256: null
+    flatSha1: 8a402afcd3c23d9253bbea08576113c63e448ad0
+    filename: ''
+    vendor: WhiteCanyon/blancco
+    description: part of ISO image named wd-enterprise-dongle.iso
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: WhiteCanyon/blancco
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: part of ISO image named wd-enterprise-dongle.iso
+  authenticodeSha256: a0de9333442c1bf9349a460141ae5e80f911955c6506040fa3d021bf6c1ae3e4
+  flatSha256: null
+  flatSha1: 8a402afcd3c23d9253bbea08576113c63e448ad0

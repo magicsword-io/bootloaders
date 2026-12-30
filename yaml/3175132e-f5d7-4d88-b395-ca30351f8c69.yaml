@@ -6,8 +6,8 @@ CVE:
 - Black Lotus Microsoft Windows 10 version 1507
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\bootia32.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\bootia32.efi } }
   Description: This was provided by Microsoft and revoked May-23
   OperatingSystem: 32-bit
   Privileges: ''
@@ -33,7 +33,7 @@ KnownVulnerableSamples:
     SHA1: 71d6ef211cc60fe99eb7f949640dabd36759b36a
     SHA256: a6f13f3bb8132d248591f6762ced6d3a55efd8812db9730449e267cb6447145b
   Company: Microsoft Corporation
-  Copyright: "\xA9 Microsoft Corporation. All rights reserved."
+  Copyright: © Microsoft Corporation. All rights reserved.
   CreationTimestamp: '2015-05-13 15:26:53'
   Date: ''
   Description: Boot Manager
@@ -49,7 +49,7 @@ KnownVulnerableSamples:
   MagicHeader: 50 45 0 0
   OriginalFilename: bootmgr.exe
   PDBPath: ''
-  Product: "Microsoft\xAE Windows\xAE Operating System"
+  Product: Microsoft® Windows® Operating System
   ProductVersion: 10.0.10121.0
   Publisher: ''
   RichPEHeaderHash:
@@ -120,6 +120,33 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - bootia32.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: a6f13f3bb8132d248591f6762ced6d3a55efd8812db9730449e267cb6447145b
+    flatSha256: 55a5bb13e3a985e0ab011e69b41704319de0843f9254cf91ed2964c13af345fe
+    flatSha1: null
+    filename: bootia32.efi
+    vendor: Microsoft
+    description: Black Lotus Microsoft Windows 10 version 1507
+    dateOfAddition: '2023-05-01'
+    signingAuthority: CN = Microsoft Windows Production PCA 2011
+  architecture: ia32
+  dateOfAddition: '2023-05-01'
+  vendor: Microsoft
+  signingAuthority: CN = Microsoft Windows Production PCA 2011
+  description: Black Lotus Microsoft Windows 10 version 1507
+  authenticodeSha256: a6f13f3bb8132d248591f6762ced6d3a55efd8812db9730449e267cb6447145b
+  flatSha256: 55a5bb13e3a985e0ab011e69b41704319de0843f9254cf91ed2964c13af345fe
+  flatSha1: null

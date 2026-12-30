@@ -1,0 +1,7 @@
+node_modules/
+.astro/
+dist/
+src/generated/
+public/api/
+public/favicons/
+public/images/

@@ -1,0 +1,64 @@
+Id: 30a06c93-3a50-5817-a83d-ab27e8491a34
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: ShieldMgr-x64.efi,shdloader.efi
+  MachineType: 64-bit
+  SHA256: 70afd5823682a7db18112c477603626bc9a1e52a4145aeaae5b71e545cfa8a3f
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: 86a9482509a434ca61ea4d12b6010a9013e5d3fbff09b14799ebc87c124bcff0
+    MD5: null
+    SHA1: null
+  Company: New Horizon Datasys Inc
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- ShieldMgr-x64.efi,shdloader.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 86a9482509a434ca61ea4d12b6010a9013e5d3fbff09b14799ebc87c124bcff0
+    flatSha256: 70afd5823682a7db18112c477603626bc9a1e52a4145aeaae5b71e545cfa8a3f
+    flatSha1: null
+    filename: ShieldMgr-x64.efi,shdloader.efi
+    vendor: New Horizon Datasys Inc
+    description: ''
+    dateOfAddition: '2026-07-07'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-07-07'
+  vendor: New Horizon Datasys Inc
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: 86a9482509a434ca61ea4d12b6010a9013e5d3fbff09b14799ebc87c124bcff0
+  flatSha256: 70afd5823682a7db18112c477603626bc9a1e52a4145aeaae5b71e545cfa8a3f
+  flatSha1: null

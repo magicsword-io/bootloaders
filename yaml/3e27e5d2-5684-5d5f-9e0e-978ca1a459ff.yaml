@@ -1,0 +1,64 @@
+Id: 3e27e5d2-5684-5d5f-9e0e-978ca1a459ff
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: shdloader.efi
+  MachineType: 64-bit
+  SHA256: 926bb1a08e1427ab7e14587955d451a8a05808be609c92cb74668b0828dd8ce1
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: d013ba511aee89ba3285d1cac0c9f4f21ef4810873c2ebbffe7712bf0be8ced3
+    MD5: null
+    SHA1: null
+  Company: EAZ Solutions
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: EasyFix tool from EAZ solutions
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- shdloader.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: d013ba511aee89ba3285d1cac0c9f4f21ef4810873c2ebbffe7712bf0be8ced3
+    flatSha256: 926bb1a08e1427ab7e14587955d451a8a05808be609c92cb74668b0828dd8ce1
+    flatSha1: null
+    filename: shdloader.efi
+    vendor: EAZ Solutions
+    description: EasyFix tool from EAZ solutions
+    dateOfAddition: '2026-04-02'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-02'
+  vendor: EAZ Solutions
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: EasyFix tool from EAZ solutions
+  authenticodeSha256: d013ba511aee89ba3285d1cac0c9f4f21ef4810873c2ebbffe7712bf0be8ced3
+  flatSha256: 926bb1a08e1427ab7e14587955d451a8a05808be609c92cb74668b0828dd8ce1
+  flatSha1: null

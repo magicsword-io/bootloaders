@@ -1,0 +1,67 @@
+Id: dec3e1d3-8da6-5920-9c7f-7daffc80a595
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: shimx64.efi
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: a16136899a12ad214fa4fba60072ba72fbab8bca
+  Authentihash:
+    SHA256: 5e594c448760a3135b1a3a83e07a4f2e6fbe49414ef2c7cab1cba77f284fa63b
+    MD5: null
+    SHA1: null
+  Company: Oracle America, Inc.
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: The shim can be found in the OracleLinux-R7-U2-Server-x86_64-dvd.iso
+    or shim-signed-0.9-2.0.3.el7.src.rpm package from the OracleLinux 7.2
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- shimx64.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 5e594c448760a3135b1a3a83e07a4f2e6fbe49414ef2c7cab1cba77f284fa63b
+    flatSha256: null
+    flatSha1: a16136899a12ad214fa4fba60072ba72fbab8bca
+    filename: shimx64.efi
+    vendor: Oracle America, Inc.
+    description: The shim can be found in the OracleLinux-R7-U2-Server-x86_64-dvd.iso
+      or shim-signed-0.9-2.0.3.el7.src.rpm package from the OracleLinux 7.2
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: Oracle America, Inc.
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: The shim can be found in the OracleLinux-R7-U2-Server-x86_64-dvd.iso
+    or shim-signed-0.9-2.0.3.el7.src.rpm package from the OracleLinux 7.2
+  authenticodeSha256: 5e594c448760a3135b1a3a83e07a4f2e6fbe49414ef2c7cab1cba77f284fa63b
+  flatSha256: null
+  flatSha1: a16136899a12ad214fa4fba60072ba72fbab8bca

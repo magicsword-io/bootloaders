@@ -7,6 +7,8 @@ import json
 import datetime
 import jinja2
 import csv
+import copy
+import shutil
 
 def write_bootloaders_csv(bootloaders, output_dir, VERBOSE):
     output_file = os.path.join(output_dir, 'content', 'api', 'bootloaders.csv')
@@ -19,7 +21,7 @@ def write_bootloaders_csv(bootloaders, output_dir, VERBOSE):
               'KnownVulnerableSamples_Authentihash_MD5', 'KnownVulnerableSamples_Authentihash_SHA1', 'KnownVulnerableSamples_Authentihash_SHA256', 'Verified', 'Tags']
 
     with open(output_file, 'w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=header)
+        writer = csv.DictWriter(f, fieldnames=header, lineterminator='\n')
         writer.writeheader()
 
         for bootloader in bootloaders:
@@ -54,18 +56,18 @@ def write_bootloaders_csv(bootloaders, output_dir, VERBOSE):
                 'Person': bootloader.get('Person', ''),
                 'Handle': bootloader.get('Handle', ''),
                 'Detection': bootloader.get('Detection', ''),
-                'KnownVulnerableSamples_MD5': ', '.join(str(md5) for md5 in md5s),
-                'KnownVulnerableSamples_SHA1': ', '.join(str(sha1) for sha1 in sha1s),
-                'KnownVulnerableSamples_SHA256': ', '.join(str(sha256) for sha256 in sha256s),
+                'KnownVulnerableSamples_MD5': ', '.join(str(md5) for md5 in md5s if md5 not in (None, '', '-')),
+                'KnownVulnerableSamples_SHA1': ', '.join(str(sha1) for sha1 in sha1s if sha1 not in (None, '', '-')),
+                'KnownVulnerableSamples_SHA256': ', '.join(str(sha256) for sha256 in sha256s if sha256 not in (None, '', '-')),
                 'KnownVulnerableSamples_Publisher': ', '.join(str(publisher) for publisher in publishers),
                 'KnownVulnerableSamples_Date': ', '.join(str(date) for date in dates),
                 'KnownVulnerableSamples_Company': ', '.join(str(company) for company in companies),
                 'KnownVulnerableSamples_Description': ', '.join(str(description) for description in descriptions),
-                'KnownVulnerableSamples_Authentihash_MD5': ', '.join(str(md5) for md5 in authentihash_md5s),
-                'KnownVulnerableSamples_Authentihash_SHA1': ', '.join(str(sha1) for sha1 in authentihash_sha1s),
-                'KnownVulnerableSamples_Authentihash_SHA256': ', '.join(str(sha256) for sha256 in authentihash_sha256s),
+                'KnownVulnerableSamples_Authentihash_MD5': ', '.join(str(md5) for md5 in authentihash_md5s if md5 not in (None, '', '-')),
+                'KnownVulnerableSamples_Authentihash_SHA1': ', '.join(str(sha1) for sha1 in authentihash_sha1s if sha1 not in (None, '', '-')),
+                'KnownVulnerableSamples_Authentihash_SHA256': ', '.join(str(sha256) for sha256 in authentihash_sha256s if sha256 not in (None, '', '-')),
                 'Verified': bootloader.get('Verified', ''),
-                'Tags': ', '.join(str(tag) for tag in bootloader['Tags'])                                  
+                'Tags': ', '.join(str(tag).strip() for tag in bootloader['Tags'])
             }
 
             writer.writerow(row)
@@ -130,7 +132,9 @@ def write_top_publishers(bootloaders, output_dir, top_n=5):
 def generate_doc_bootloaders(REPO_PATH, OUTPUT_DIR, TEMPLATE_PATH, messages, VERBOSE):
     manifest_files = []
     for root, dirs, files in os.walk(REPO_PATH):
-        for file in files:
+        dirs.sort()
+        for file in sorted(files):
+            if file.endswith(".yaml"):
                 manifest_files.append((os.path.join(root, file)))
 
     bootloaders = []
@@ -147,7 +151,14 @@ def generate_doc_bootloaders(REPO_PATH, OUTPUT_DIR, TEMPLATE_PATH, messages, VER
                 print("Error reading {0}".format(manifest_file))
                 sys.exit(1)
 
-        bootloaders.append(object)
+        public_record = copy.deepcopy(object)
+        # Keep the compatibility field, but omit legacy operational command strings
+        # from generated public metadata and pages.
+        public_record.get('Commands', {})['Command'] = ''
+        bootloaders.append(public_record)
+
+    for dirname in ('content/api', 'content/bootloaders'):
+        os.makedirs(os.path.join(OUTPUT_DIR, dirname), exist_ok=True)
 
     # write markdowns
     j2_env = jinja2.Environment(loader=jinja2.FileSystemLoader(TEMPLATE_PATH), trim_blocks=True, autoescape=True, lstrip_blocks=False)
@@ -169,6 +180,16 @@ def generate_doc_bootloaders(REPO_PATH, OUTPUT_DIR, TEMPLATE_PATH, messages, VER
     with open(OUTPUT_DIR + '/content/api/' + 'bootloaders.json', 'w', encoding='utf-8') as f:
         json.dump(bootloaders, f, ensure_ascii=False, indent=4)
     messages.append("site_gen.py wrote bootloaders JSON to: {0}".format(OUTPUT_DIR + '/content/api/bootloaders.json'))
+
+    # Historical route/file aliases: preserve the old drivers.csv header spelling.
+    api_dir = os.path.join(OUTPUT_DIR, 'content', 'api')
+    shutil.copyfile(os.path.join(api_dir, 'bootloaders.json'), os.path.join(api_dir, 'drivers.json'))
+    with open(os.path.join(api_dir, 'bootloaders.csv'), newline='', encoding='utf-8') as src, open(os.path.join(api_dir, 'drivers.csv'), 'w', newline='', encoding='utf-8') as dest:
+        rows = csv.reader(src)
+        writer = csv.writer(dest, lineterminator='\n')
+        writer.writerow(['Driver Description' if col == 'bootloader Description' else col for col in next(rows)])
+        writer.writerows(rows)
+
 
     # write listing csv
     with open(OUTPUT_DIR + '/content/' + 'bootloaders_table.csv', 'w') as f:

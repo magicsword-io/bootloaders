@@ -13,8 +13,8 @@ CVE:
 - CVE-2021-20233
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\shimaa64.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\shimaa64.efi } }
   Description: This was provided by Canonical Ltd and revoked Apr-21
   OperatingSystem: 64-bit ARM
   Privileges: ''
@@ -53,6 +53,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - shimaa64.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: aarch64
+    authenticodeSha256: 62b79fb4a04052fcb498a97f22a3567642d4bc47d1c2ff9a06311c8c6148e907
+    flatSha256: 3c6318dc79e5ce66f7dccc71df01c4e4acc53f14d978011a29033d59d43d9233
+    flatSha1: null
+    filename: shimaa64.efi
+    vendor: Canonical Ltd
+    description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+      CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+    dateOfAddition: '2021-04-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: aarch64
+  dateOfAddition: '2021-04-01'
+  vendor: Canonical Ltd
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+    CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+  authenticodeSha256: 62b79fb4a04052fcb498a97f22a3567642d4bc47d1c2ff9a06311c8c6148e907
+  flatSha256: 3c6318dc79e5ce66f7dccc71df01c4e4acc53f14d978011a29033d59d43d9233
+  flatSha1: null

@@ -1,0 +1,64 @@
+Id: 5eef2e4e-06bc-51b5-9bbe-3360a26b8364
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: BOOTX64.EFI
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: e133be08e8ad17ac00e3c8ed215499c5f3c54e64
+  Authentihash:
+    SHA256: eb86fa1386fe6e4533b8b938dcc1250616d2f1c14c15e2fcf80834a161018a0a
+    MD5: null
+    SHA1: null
+  Company: RedHat
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: The shim can be found in the CentOS-7-x86_64-DVD-1511.iso
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- BOOTX64.EFI
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: eb86fa1386fe6e4533b8b938dcc1250616d2f1c14c15e2fcf80834a161018a0a
+    flatSha256: null
+    flatSha1: e133be08e8ad17ac00e3c8ed215499c5f3c54e64
+    filename: BOOTX64.EFI
+    vendor: RedHat
+    description: The shim can be found in the CentOS-7-x86_64-DVD-1511.iso
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: RedHat
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: The shim can be found in the CentOS-7-x86_64-DVD-1511.iso
+  authenticodeSha256: eb86fa1386fe6e4533b8b938dcc1250616d2f1c14c15e2fcf80834a161018a0a
+  flatSha256: null
+  flatSha1: e133be08e8ad17ac00e3c8ed215499c5f3c54e64

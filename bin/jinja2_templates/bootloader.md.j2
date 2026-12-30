@@ -38,19 +38,9 @@ We were not able to verify the hash of this bootloader successfully, it has not 
 - **Author**: {{bootloader.Author}}
 - **Acknowledgement**: {{bootloader.Acknowledgement.Person}} | [{{ bootloader.Acknowledgement.Handle }}](https://twitter.com/{{bootloader.Acknowledgement.Handle}})
 
-{% if bootloader.KnownVulnerableSamples %}
-{% raw %}{{< button "https://github.com/magicsword-io/bootloaders/raw/main/bootloaders/{% endraw %}{{ bootloader.KnownVulnerableSamples[0].MD5 }}{% raw %}.bin" "Download" >}}{% endraw %}
-{% raw %}
-{{< tip "warning" >}}
-{% endraw %}
-{% if bootloader.Category == "Revoked Bootloaders" %}
-This download link contains the Revoked Bootloader!
-{% elif bootloader.Category == "malicious" %}
-This download link contains the malicious bootloader!
-{% endif %}
-{% raw %}
-{{< /tip >}}
-{% endraw %}
+{% if bootloader.Revocation %}
+- **Revocation scope**: published DBX image digest metadata (not confirmation of device enforcement).
+- **Upstream source release**: {{ bootloader.Revocation.sourceRelease }}
 {% endif %}
 
 {% if bootloader.Commands.Command %}

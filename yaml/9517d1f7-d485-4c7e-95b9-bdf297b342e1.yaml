@@ -13,8 +13,8 @@ CVE:
 - CVE-2020-15707
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\ } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\ } }
   Description: This was provided by Oracle Corporation and revoked Jul-20
   OperatingSystem: 64-bit
   Privileges: ''
@@ -49,10 +49,53 @@ KnownVulnerableSamples:
   SHA1: ''
   SHA256: BA44BD2BB872DD6C6A8687F65CC138585A963473203D6F3F64770E5365812630
   Signature: ''
+- Filename: ''
+  MachineType: 64-bit
+  SHA256: 0ca03ad1a65afe81ec23e2b20e05d80c41aaeb5d6d5f98e2d0c5661f46e0ce9f
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: 47ff1b63b140b6fc04ed79131331e651da5b2e2f170f5daef4153dc2fbc532b1
+    MD5: null
+    SHA1: null
+  Company: Oracle Corporation
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
 MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - 9517d1f7-d485-4c7e-95b9-bdf297b342e1
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 47ff1b63b140b6fc04ed79131331e651da5b2e2f170f5daef4153dc2fbc532b1
+    flatSha256: 0ca03ad1a65afe81ec23e2b20e05d80c41aaeb5d6d5f98e2d0c5661f46e0ce9f
+    flatSha1: null
+    filename: ''
+    vendor: Oracle Corporation
+    description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+      CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+    dateOfAddition: '2020-07-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2020-07-01'
+  vendor: Oracle Corporation
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-10713; CVE-2020-14308; CVE-2020-14309; CVE-2020-14310; CVE-2020-14311;
+    CVE-2020-15705; CVE-2020-15706; CVE-2020-15707
+  authenticodeSha256: 47ff1b63b140b6fc04ed79131331e651da5b2e2f170f5daef4153dc2fbc532b1
+  flatSha256: 0ca03ad1a65afe81ec23e2b20e05d80c41aaeb5d6d5f98e2d0c5661f46e0ce9f
+  flatSha1: null

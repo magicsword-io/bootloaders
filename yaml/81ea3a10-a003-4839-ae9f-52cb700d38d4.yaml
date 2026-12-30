@@ -13,8 +13,8 @@ CVE:
 - CVE-2021-20233
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\shim-0.9+1465500757.14a5905-0ubuntu1/shim64-bit.efi
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\shim-0.9+1465500757.14a5905-0ubuntu1/shim64-bit.efi
     } }
   Description: This was provided by Canonical Ltd and revoked Apr-21
   OperatingSystem: 64-bit
@@ -54,6 +54,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - shim-0.9+1465500757.14a5905-0ubuntu1/shim64-bit.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: fabc379df395e6f52472b44fa5082f9f0e0da480f05198c66814b7055b03f446
+    flatSha256: 889337b0f67ffbddd260cee774dfa332dbb4eae7d11333b2ddbad7ca7fa773a2
+    flatSha1: null
+    filename: shim-0.9+1465500757.14a5905-0ubuntu1/shim64-bit.efi
+    vendor: Canonical Ltd
+    description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+      CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+    dateOfAddition: '2021-04-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2021-04-01'
+  vendor: Canonical Ltd
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+    CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+  authenticodeSha256: fabc379df395e6f52472b44fa5082f9f0e0da480f05198c66814b7055b03f446
+  flatSha256: 889337b0f67ffbddd260cee774dfa332dbb4eae7d11333b2ddbad7ca7fa773a2
+  flatSha1: null

@@ -13,8 +13,8 @@ CVE:
 - CVE-2021-20233
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\cent-8.3-20200730-shimia32.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\cent-8.3-20200730-shimia32.efi } }
   Description: This was provided by Red Hat, Inc. and revoked Apr-21
   OperatingSystem: 32-bit
   Privileges: ''
@@ -53,6 +53,35 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - cent-8.3-20200730-shimia32.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: f5d396fc5ad8b7eac22652129d56449dc30b6965ce3e41f5d76590e3b1ecfe62
+    flatSha256: 5e9d231f7bc2f98e9cbfbe65da29f7b663a1e84fee090250bd0976d65db3fc0a
+    flatSha1: null
+    filename: cent-8.3-20200730-shimia32.efi
+    vendor: Red Hat, Inc.
+    description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+      CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+    dateOfAddition: '2021-04-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: ia32
+  dateOfAddition: '2021-04-01'
+  vendor: Red Hat, Inc.
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+    CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+  authenticodeSha256: f5d396fc5ad8b7eac22652129d56449dc30b6965ce3e41f5d76590e3b1ecfe62
+  flatSha256: 5e9d231f7bc2f98e9cbfbe65da29f7b663a1e84fee090250bd0976d65db3fc0a
+  flatSha1: null

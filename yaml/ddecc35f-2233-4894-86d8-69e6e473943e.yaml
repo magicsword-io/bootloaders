@@ -6,8 +6,8 @@ CVE:
 - CVE-2023-28005
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\bootia32.efi } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\bootia32.efi } }
   Description: This was provided by Trend Micro and revoked Mar-23
   OperatingSystem: 32-bit
   Privileges: ''
@@ -95,6 +95,33 @@ MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - bootia32.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: c4ebdc43048c43f5f11c59ead051a3585a07fafce985cfed8b27b73a5492f9b2
+    flatSha256: 52febd655c84f4557de0ca35a236d468c03fa3bd0f51f54c31b37db29673da3f
+    flatSha1: null
+    filename: bootia32.efi
+    vendor: Trend Micro
+    description: CVE-2023-28005
+    dateOfAddition: '2023-03-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: ia32
+  dateOfAddition: '2023-03-01'
+  vendor: Trend Micro
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2023-28005
+  authenticodeSha256: c4ebdc43048c43f5f11c59ead051a3585a07fafce985cfed8b27b73a5492f9b2
+  flatSha256: 52febd655c84f4557de0ca35a236d468c03fa3bd0f51f54c31b37db29673da3f
+  flatSha1: null

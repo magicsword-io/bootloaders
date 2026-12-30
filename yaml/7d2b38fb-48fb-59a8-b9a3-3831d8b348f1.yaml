@@ -1,0 +1,64 @@
+Id: 7d2b38fb-48fb-59a8-b9a3-3831d8b348f1
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: bootx64.efi
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: bc01320d8ff8343b348ef8f3c947a66eb8fd9ce2
+  Authentihash:
+    SHA256: 8a964d5f8373948d20a1d4296fb92e545dad4617a0c810f3b934b53d98ae8963
+    MD5: null
+    SHA1: null
+  Company: PC-Doctor, Inc.
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- bootx64.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 8a964d5f8373948d20a1d4296fb92e545dad4617a0c810f3b934b53d98ae8963
+    flatSha256: null
+    flatSha1: bc01320d8ff8343b348ef8f3c947a66eb8fd9ce2
+    filename: bootx64.efi
+    vendor: PC-Doctor, Inc.
+    description: ''
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: PC-Doctor, Inc.
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: 8a964d5f8373948d20a1d4296fb92e545dad4617a0c810f3b934b53d98ae8963
+  flatSha256: null
+  flatSha1: bc01320d8ff8343b348ef8f3c947a66eb8fd9ce2

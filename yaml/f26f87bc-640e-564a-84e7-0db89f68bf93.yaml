@@ -1,0 +1,64 @@
+Id: f26f87bc-640e-564a-84e7-0db89f68bf93
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 32-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: ShieldMgr-x86.efi,shdloader.efi
+  MachineType: 32-bit
+  SHA256: 457c029822eac1ab8ffda00fea125c19d26afa19f53f59aa5f6ad87570d2c58c
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: c38f030ae60b8d66c7f4a62280a105ddbf5985b4bf038e585be9ac9d60bf9c34
+    MD5: null
+    SHA1: null
+  Company: New Horizon Datasys Inc
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- ShieldMgr-x86.efi,shdloader.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: ia32
+    authenticodeSha256: c38f030ae60b8d66c7f4a62280a105ddbf5985b4bf038e585be9ac9d60bf9c34
+    flatSha256: 457c029822eac1ab8ffda00fea125c19d26afa19f53f59aa5f6ad87570d2c58c
+    flatSha1: null
+    filename: ShieldMgr-x86.efi,shdloader.efi
+    vendor: New Horizon Datasys Inc
+    description: ''
+    dateOfAddition: '2026-07-07'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: ia32
+  dateOfAddition: '2026-07-07'
+  vendor: New Horizon Datasys Inc
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: c38f030ae60b8d66c7f4a62280a105ddbf5985b4bf038e585be9ac9d60bf9c34
+  flatSha256: 457c029822eac1ab8ffda00fea125c19d26afa19f53f59aa5f6ad87570d2c58c
+  flatSha1: null

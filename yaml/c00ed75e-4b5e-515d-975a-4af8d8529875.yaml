@@ -1,0 +1,64 @@
+Id: c00ed75e-4b5e-515d-975a-4af8d8529875
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: BOOTX64.EFI
+  MachineType: 64-bit
+  SHA256: null
+  MD5: null
+  SHA1: 3f24dd838c5c9e35b104fa2f3b74ac6a5bf92fd2
+  Authentihash:
+    SHA256: 7b2a3f5c96f95bd8086ce54b0825e300f9c8f11fe3401bb631b3215c8de9eb10
+    MD5: null
+    SHA1: null
+  Company: RedHat
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: The shim can be found in the rhel-server-7.2-x86_64-dvd.iso
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- BOOTX64.EFI
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: 7b2a3f5c96f95bd8086ce54b0825e300f9c8f11fe3401bb631b3215c8de9eb10
+    flatSha256: null
+    flatSha1: 3f24dd838c5c9e35b104fa2f3b74ac6a5bf92fd2
+    filename: BOOTX64.EFI
+    vendor: RedHat
+    description: The shim can be found in the rhel-server-7.2-x86_64-dvd.iso
+    dateOfAddition: '2026-04-09'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2026-04-09'
+  vendor: RedHat
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: The shim can be found in the rhel-server-7.2-x86_64-dvd.iso
+  authenticodeSha256: 7b2a3f5c96f95bd8086ce54b0825e300f9c8f11fe3401bb631b3215c8de9eb10
+  flatSha256: null
+  flatSha1: 3f24dd838c5c9e35b104fa2f3b74ac6a5bf92fd2

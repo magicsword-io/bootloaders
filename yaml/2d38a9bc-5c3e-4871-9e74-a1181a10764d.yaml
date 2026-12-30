@@ -13,9 +13,8 @@ CVE:
 - CVE-2021-20233
 Category: Revoked Bootloaders
 Commands:
-  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') {
-    bcdedit /set $matches[0] path \windows\temp\Signed_14173467011297444/shimaa64.efi
-    } }
+  Command: bcdedit /copy "{current}" /d "TheBoots" | {% if ($_ -match '{\S+}') { bcdedit
+    /set $matches[0] path \windows\temp\Signed_14173467011297444/shimaa64.efi } }
   Description: This was provided by Debian and revoked Apr-21
   OperatingSystem: 64-bit ARM
   Privileges: ''
@@ -27,9 +26,9 @@ Detection:
 Id: 2d38a9bc-5c3e-4871-9e74-a1181a10764d
 KnownVulnerableSamples:
 - Authentihash:
-    MD5: c5fe8d0376e90b44fd565015cd7e82c9
-    SHA1: a69b510efc63da996aa74d11e49b6748141d2803
-    SHA256: 903d0d76ada77672c60a4d63be5f6e1b8f247cea9e7d32b6cb26e1a82815d09d
+    SHA256: b133de42a37376f5d91439af3d61d38201f10377c36dacd9c2610f52aa124a91
+    MD5: null
+    SHA1: null
   Company: ''
   Copyright: ''
   CreationTimestamp: '1969-12-31 17:00:00'
@@ -99,10 +98,43 @@ KnownVulnerableSamples:
       SerialNumber: 330000002b4b79b3694d12118700010000002b
       Version: 1
     SignerInfo: ''
+  LegacyAuthentihash:
+    MD5: c5fe8d0376e90b44fd565015cd7e82c9
+    SHA1: a69b510efc63da996aa74d11e49b6748141d2803
+    SHA256: 903d0d76ada77672c60a4d63be5f6e1b8f247cea9e7d32b6cb26e1a82815d09d
 MitreID: T1542
 Resources:
 - https://uefi.org/revocationlistfile
 - https://support.microsoft.com/en-gb/topic/microsoft-guidance-for-applying-secure-boot-dbx-update-kb4575994-e3b9e4cb-a330-b3ba-a602-15083965d9ca
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
 Tags:
 - Signed_14173467011297444/shimaa64.efi
 Verified: 'TRUE'
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: aarch64
+    authenticodeSha256: b133de42a37376f5d91439af3d61d38201f10377c36dacd9c2610f52aa124a91
+    flatSha256: 754952ff4187789c0269982d056f6a863409963f46d870c0a8d054e0fe69857b
+    flatSha1: null
+    filename: Signed_14173467011297444/shimaa64.efi
+    vendor: Debian
+    description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+      CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+    dateOfAddition: '2021-04-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: aarch64
+  dateOfAddition: '2021-04-01'
+  vendor: Debian
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: CVE-2020-14372; CVE-2020-25632; CVE-2020-25647; CVE-2020-27749; CVE-2020-27779;
+    CVE-2021-3418; CVE-2021-20225; CVE-2021-20233
+  authenticodeSha256: b133de42a37376f5d91439af3d61d38201f10377c36dacd9c2610f52aa124a91
+  flatSha256: 754952ff4187789c0269982d056f6a863409963f46d870c0a8d054e0fe69857b
+  flatSha1: null

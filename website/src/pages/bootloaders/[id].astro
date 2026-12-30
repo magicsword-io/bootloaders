@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import entries from '../../generated/catalog.json';
+export function getStaticPaths(){return entries.map(entry=>({params:{id:entry.id},props:{entry}}));}
+const {entry}=Astro.props;
+const record=entry.record as any;
+const samples=record.KnownVulnerableSamples||[];
+const safeUrl=(v:any)=>typeof v==='string'&&/^https?:\/\//i.test(v)&&!(/\.(efi|exe|dll|sys|zip|rar|7z)(?:$|[?#])/i.test(v));
+const sources=(Array.isArray(record.Resources)?record.Resources:[]).filter(safeUrl);
+const rev=record.Revocation||{};
+const state=entry.classification==='Revoked image'?'This record is sourced as a revoked bootloader image. Revocation is not proof of malicious behavior.': 'Review the underlying source evidence before choosing an action.';
+---
+<Base title={entry.name+' | Bootloaders.io'} description={'Defensive metadata and digest evidence for '+entry.name+'.'}>
+<div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/search/">Catalog</a><span>/</span><span>{entry.name}</span></div>
+<section class="detail-heading"><div><p class="eyebrow">BOOT IMAGE RECORD</p><h1>{entry.name}</h1><p class="mono muted uuid">{entry.id}</p></div><Badge label={entry.classification}/></section>
+<div class="detail-grid">
+<article class="panel"><h2>Evidence overview</h2><p class="notice">{state}</p><p>{entry.description||'No source description is currently available.'}</p><dl class="kv"><dt>Vendor</dt><dd>{entry.vendor||'Not recorded'}</dd><dt>Architecture</dt><dd>{entry.architecture}</dd><dt>{entry.dateKind==='Revoked'?'Revocation date':'Cataloged'}</dt><dd>{entry.date}</dd><dt>Original classification</dt><dd>{entry.category}</dd><dt>Source</dt><dd>{rev.sources?.length?'Microsoft / upstream revocation source':'Legacy catalog evidence'}</dd></dl></article>
+<aside class="panel"><h2>Research context</h2><div class="section-mini"><span class="filter-label">REFERENCES</span>{sources.length?<ul class="ref-list">{sources.map((s:string)=><li><a href={s} target="_blank" rel="noreferrer noopener">{new URL(s).hostname} ↗</a></li>)}</ul>:<p class="muted">No linked references in this record.</p>}</div>{entry.cves.length>0&&<div class="section-mini"><span class="filter-label">ADVISORY REFERENCES</span><div class="chips">{entry.cves.map(cve=><span class="badge neutral">{cve}</span>)}</div></div>}<a href="/revocations/">Understand revocation types →</a></aside>
+</div>
+<section class="sample-section"><div class="section-head"><div><p class="eyebrow">DIGEST EVIDENCE</p><h2>Sample identifiers</h2></div></div><p class="muted">Use the digest type expected by your tooling. PE Authenticode SHA-256 is not a raw file SHA-256. Unknown values are deliberately not inferred.</p>
+{samples.length?samples.map((sample:any,index:number)=><article class="panel sample"><div class="sample-head"><h3>{sample.Filename||entry.name}</h3><span class="filter-label">SAMPLE {index+1}</span></div>
+{[['Raw file SHA-256',sample.SHA256],['PE Authenticode SHA-256',sample.Authentihash?.SHA256],['Raw SHA-1',sample.SHA1],['Raw MD5',sample.MD5]].map(([label,h])=><div class="digest-row"><span class="filter-label">{label}</span>{h?<div class="hash-value"><code>{h}</code><button type="button" class="copy-btn" data-copy={h}>Copy</button></div>:<span class="muted">Not available</span>}</div>)}
+{(sample.Publisher||sample.FileVersion||sample.Product)&&<dl class="kv"><dt>Publisher</dt><dd>{sample.Publisher||'Not recorded'}</dd><dt>File version</dt><dd>{sample.FileVersion||'Not recorded'}</dd><dt>Product</dt><dd>{sample.Product||'Not recorded'}</dd></dl>}</article>):<p>No sample metadata is present.</p>}
+</section>
+<a class="secondary" href="/detections/">Defensive resources →</a>
+<script>
+for(const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')){button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.dataset.copy||'');button.textContent='Copied';setTimeout(()=>button.textContent='Copy',1400);}catch{button.textContent='Select digest';}})}
+</script>
+</Base>

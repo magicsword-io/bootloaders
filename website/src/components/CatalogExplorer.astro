@@ -1,0 +1,77 @@
+---
+import entries from '../generated/catalog.json';
+import Badge from './Badge.astro';
+const labels=['Revoked image','Malicious','Vulnerable','Unclassified'];
+const architectureCounts=Object.entries(entries.reduce<Record<string,number>>((m,e)=>(m[e.architecture]=(m[e.architecture]||0)+1,m),{})).sort(([a],[b])=>a.localeCompare(b));
+const categories=labels.map(label=>({label,count:entries.filter(e=>e.classification===label).length})).filter(c=>c.count);
+const visible=entries.slice(0,12);
+---
+<section id="explorer" class="explorer" data-catalog>
+<div class="section-head"><div><p class="eyebrow">01 / IMAGE INTELLIGENCE</p><h2>Explore the catalog</h2></div><div class="export-links"><a href="/api/bootloaders.json" download>JSON ↓</a><a href="/api/bootloaders.csv" download>CSV ↓</a></div></div>
+<div class="search-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.8 4.8"/></svg><label class="sr-only" for="catalog-query">Search catalog by name, vendor, digest or CVE</label><input id="catalog-query" type="search" placeholder="Search a filename, vendor, SHA-256 or CVE…" autocomplete="off"/><kbd>/</kbd></div>
+<div class="catalog-grid"><aside class="filters" aria-label="Catalog filters">
+  <div class="filter-group"><p class="filter-label">Classification</p>
+  <button class="filter-button" type="button" data-class="all" aria-pressed="true">All records <span>{entries.length}</span></button>
+  {categories.map(c=><button class="filter-button" type="button" data-class={c.label} aria-pressed="false">{c.label}<span>{c.count}</span></button>)}</div>
+  <div class="filter-group"><label class="filter-label" for="arch">Architecture</label><select id="arch"><option value="all">All architectures</option>{architectureCounts.map(([arch,count])=><option value={arch}>{arch} ({count})</option>)}</select></div>
+  <div class="filter-group"><label class="filter-label" for="digest-field">Hash evidence</label><select id="digest-field"><option value="all">Any evidence</option><option value="flat">Raw SHA-256 available</option><option value="pe">PE digest available</option><option value="sha1">Raw SHA-1 available</option><option value="peOnly">PE digest only</option><option value="noFlat">No raw SHA-256</option></select></div>
+  <p class="fine">Image digests and full-file hashes are different identifiers. Missing raw hashes remain unpublished, never inferred.</p>
+  <a class="source-link" href="/revocations/">SOURCE / PROVENANCE ↗</a>
+</aside>
+<div class="catalog-results"><div class="table-top"><span class="mono" data-count role="status">{entries.length} catalog records</span><label>Sort <select id="catalog-sort"><option value="latest">Most recent</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select></label></div>
+<div class="table-scroll"><table class="catalog-table"><thead><tr><th scope="col">Image / vendor</th><th scope="col">Classification</th><th scope="col">Architecture</th><th scope="col">Digest evidence</th><th scope="col">Recorded date</th></tr></thead><tbody data-results>
+{visible.map(e=><tr><td data-title="Image"><a class="file-link" href={'/bootloaders/'+e.id+'/'}>{e.name}</a><span class="muted subline">{e.vendor||'Vendor not recorded'}</span></td><td data-title="Class"><Badge label={e.classification}/></td><td data-title="Architecture">{e.architecture}</td><td data-title="Evidence"><span class="evidence">{e.fileHashes.length?'Raw SHA-256':e.fileSha1s.length?'Raw SHA-1':e.fileMd5s.length?'Raw MD5':e.peHashes.length?'PE only':'Not recorded'}</span>{(e.fileHashes.length||e.fileSha1s.length||e.fileMd5s.length)&&e.peHashes.length?' + PE':''}</td><td data-title="Date"><span class="mono">{e.date}</span><span class="subline muted">{e.dateKind}</span></td></tr>)}
+</tbody></table></div>
+<div class="pagination"><span data-range>Showing 1–{visible.length} of {entries.length}</span><div class="pagination-buttons"><button type="button" data-prev disabled>← Previous</button><button type="button" data-next disabled>Next →</button></div></div>
+<noscript><p class="fine">Interactive filters require JavaScript. <a href="/bootloaders/">Browse the complete static directory instead.</a></p></noscript>
+<p class="fine"><a href="/bootloaders/">Browse all records without JavaScript ↗</a></p>
+</div></div>
+</section>
+<script>
+type Row={id:string;name:string;vendor:string|null;classification:string;architecture:string;date:string;dateKind:string;fileHashes:string[];fileSha1s:string[];fileMd5s:string[];peHashes:string[];description:string|null;cves:string[];tags:string[];hashes:string[]};
+const root=document.querySelector<HTMLElement>('[data-catalog]');
+if(root){
+ const query=root.querySelector<HTMLInputElement>('#catalog-query')!;
+ const arch=root.querySelector<HTMLSelectElement>('#arch')!;
+ const digest=root.querySelector<HTMLSelectElement>('#digest-field')!;
+ const sort=root.querySelector<HTMLSelectElement>('#catalog-sort')!;
+ const tbody=root.querySelector<HTMLTableSectionElement>('[data-results]')!;
+ const count=root.querySelector<HTMLElement>('[data-count]')!;
+ const range=root.querySelector<HTMLElement>('[data-range]')!;
+ const prev=root.querySelector<HTMLButtonElement>('[data-prev]')!;
+ const next=root.querySelector<HTMLButtonElement>('[data-next]')!;
+ const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-class]'));
+ let rows:Row[]=[];let selected='all';let page=0;const size=12;
+ const text=(tag:string,value:string,style?:string)=>{const el=document.createElement(tag);el.textContent=value;if(style)el.className=style;return el;};
+ function cell(tr:HTMLTableRowElement,label:string){const td=tr.insertCell();td.dataset.title=label;return td;}
+ function buildRow(row:Row){
+  const tr=document.createElement('tr');
+  let td=cell(tr,'Image');const a=document.createElement('a');a.href='/bootloaders/'+encodeURIComponent(row.id)+'/';a.className='file-link';a.textContent=row.name;td.append(a,text('span',row.vendor||'Vendor not recorded','muted subline'));
+  td=cell(tr,'Class');const cls=({ 'Revoked image':'revoked','Malicious':'malicious','Vulnerable':'vulnerable' } as Record<string,string>)[row.classification]||'neutral';const badge=text('span',row.classification,'badge '+cls);badge.prepend(document.createElement('i'));td.append(badge);
+  cell(tr,'Architecture').textContent=row.architecture;
+  td=cell(tr,'Evidence');td.append(text('span',row.fileHashes.length?'Raw SHA-256':row.fileSha1s.length?'Raw SHA-1':row.fileMd5s.length?'Raw MD5':row.peHashes.length?'PE only':'Not recorded','evidence'));if((row.fileHashes.length||row.fileSha1s.length||row.fileMd5s.length)&&row.peHashes.length)td.append(' + PE');
+  td=cell(tr,'Date');td.append(text('span',row.date,'mono'),text('span',row.dateKind,'subline muted'));return tr;
+ }
+ function render(){
+  const term=query.value.trim().toLowerCase();
+  const filtered=rows.filter(r=>(selected==='all'||r.classification===selected)&&(arch.value==='all'||r.architecture===arch.value)&&
+   (digest.value==='all'||digest.value==='flat'&&r.fileHashes.length||digest.value==='pe'&&r.peHashes.length||digest.value==='sha1'&&r.fileSha1s.length||digest.value==='peOnly'&&!r.fileHashes.length&&!r.fileSha1s.length&&!r.fileMd5s.length&&r.peHashes.length||digest.value==='noFlat'&&!r.fileHashes.length)&&
+   (!term||[r.name,r.vendor,r.id,r.description,r.classification,...r.tags,...r.cves,...r.hashes].filter(Boolean).join(' ').toLowerCase().includes(term)));
+  filtered.sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name):sort.value==='oldest'?a.date.localeCompare(b.date)||a.name.localeCompare(b.name):b.date.localeCompare(a.date)||a.name.localeCompare(b.name));
+  page=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));
+  tbody.replaceChildren();const slice=filtered.slice(page*size,(page+1)*size);
+  if(!slice.length){const tr=document.createElement('tr');const td=tr.insertCell();td.colSpan=5;td.className='empty';td.textContent='No matching records. Try a different query or reset the filters.';tbody.append(tr);}else tbody.append(...slice.map(buildRow));
+  count.textContent=filtered.length+' catalog '+(filtered.length===1?'record':'records')+' matching';
+  range.textContent=slice.length?'Showing '+(page*size+1)+'–'+(page*size+slice.length)+' of '+filtered.length:'No records to show';
+  prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length;
+ }
+ fetch('/api/catalog.json').then(r=>{if(!r.ok)throw new Error('Catalog unavailable');return r.json();}).then(data=>{
+  rows=data as Row[];const q=new URLSearchParams(location.search).get('q');if(q)query.value=q;
+  for(const button of buttons)button.addEventListener('click',()=>{selected=button.dataset.class||'all';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));page=0;render();});
+  for(const el of [query,arch,digest,sort])el.addEventListener(el===query?'input':'change',()=>{page=0;render();});
+  prev.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});
+  document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes((event.target as HTMLElement)?.tagName)&&!event.metaKey&&!event.ctrlKey){event.preventDefault();query.focus();}});
+  render();
+ }).catch(()=>{count.textContent='Interactive search unavailable; static entries remain below.'});
+}
+</script>

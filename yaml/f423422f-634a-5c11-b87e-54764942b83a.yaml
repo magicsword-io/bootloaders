@@ -1,0 +1,64 @@
+Id: f423422f-634a-5c11-b87e-54764942b83a
+Author: Michael Haag
+Created: '2026-12-30'
+MitreID: T1542
+Category: Revoked Bootloaders
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: Listed in Microsoft Secure Boot DBX published revocation metadata.
+  Usecase: ''
+  Privileges: ''
+  OperatingSystem: 64-bit
+Resources:
+- https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+- https://uefi.org/revocationlistfile
+Acknowledgement:
+  Person: ''
+  Handle: ''
+Detection:
+- type: ''
+  value: ''
+KnownVulnerableSamples:
+- Filename: Bootauth.efi
+  MachineType: 64-bit
+  SHA256: cba1aa4e4be5226c5a836c46bdb5007afcdf4005ee82e8ddd5acab603d0cbf34
+  MD5: null
+  SHA1: null
+  Authentihash:
+    SHA256: ecb789c173e1fa4e604ff45a57a45b2868d8acb1ce616d8aeef08d5e252ccd6f
+    MD5: null
+    SHA1: null
+  Company: SecureStar
+  Publisher: CN = Microsoft Corporation UEFI CA 2011
+  Description: ''
+  HashProvenance: Microsoft Secure Boot Objects v1.7.2
+Tags:
+- Bootauth.efi
+CVE: []
+Revocation:
+  type: image-authenticode-sha256
+  sources:
+  - https://github.com/microsoft/secureboot_objects/blob/v1.7.2/PreSignedObjects/DBX/dbx_info_msft_latest.json
+  verification: published-upstream-metadata
+  sourceRelease: v1.7.2
+  sourceCommit: 9137849307f5f2e121256bff1010d6b7abba03c8
+  sourceBlobSha: c982f5f9f1ec5fb81ff6c99153e33b9f7514c58e
+  upstreamRecords:
+  - architecture: x64
+    authenticodeSha256: ecb789c173e1fa4e604ff45a57a45b2868d8acb1ce616d8aeef08d5e252ccd6f
+    flatSha256: cba1aa4e4be5226c5a836c46bdb5007afcdf4005ee82e8ddd5acab603d0cbf34
+    flatSha1: null
+    filename: Bootauth.efi
+    vendor: SecureStar
+    description: ''
+    dateOfAddition: '2024-03-01'
+    signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  architecture: x64
+  dateOfAddition: '2024-03-01'
+  vendor: SecureStar
+  signingAuthority: CN = Microsoft Corporation UEFI CA 2011
+  description: ''
+  authenticodeSha256: ecb789c173e1fa4e604ff45a57a45b2868d8acb1ce616d8aeef08d5e252ccd6f
+  flatSha256: cba1aa4e4be5226c5a836c46bdb5007afcdf4005ee82e8ddd5acab603d0cbf34
+  flatSha1: null

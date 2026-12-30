@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
+import CatalogExplorer from '../components/CatalogExplorer.astro';
+import rev from '../generated/revocations.json';
+---
+<Base>
+<section class="hero">
+ <div>
+   <p class="eyebrow"><i class="status-dot"></i> OPEN BOOT SECURITY INTELLIGENCE</p>
+   <h1>Know what boots.<br/><span>Understand what’s trusted.</span></h1>
+   <p class="intro">Explore revoked UEFI bootloader images and documented boot threats. Find the evidence, distinguish digest types, and make informed defensive decisions before the operating system loads.</p>
+   <div class="hero-actions"><a href="#explorer" class="primary">Explore catalog <span>↓</span></a><a href="/revocations/" class="secondary">Review revocations <span>↗</span></a></div>
+ </div>
+ <aside class="hero-card">
+  <div class="card-top"><span class="eyebrow">SOURCE INTELLIGENCE</span><span class="badge neutral"><i></i> LOCAL CATALOG</span></div>
+  <div class="trust-diagram" aria-hidden="true"><div class="trust-icon"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5h32v38H8zM15 14h18M15 20h18M15 26h11"/><circle cx="31" cy="33" r="5"/><path d="M31 30v6M28 33h6"/></svg></div><div class="trust-path"><i></i><i></i><i></i></div><div class="trust-diagram-labels"><span>UEFI<br/><b>Firmware</b></span><span>DB / DBX<br/><b>Trust policy</b></span><span>BOOT<br/><b>Image</b></span></div></div>
+  <h2>Secure Boot trust is a moving target.</h2>
+  <p>Microsoft now maintains the upstream Secure Boot revocation data. Bootloaders.io maps image records separately from certificate and security-version revocations.</p>
+  <div class="hero-card-bottom"><span>{rev.source?.release ? 'PINNED '+rev.source.release : 'LEGACY CATALOG'}</span><a href="/revocations/">Explore source <span>→</span></a></div>
+ </aside>
+</section>
+<Stats/>
+<CatalogExplorer/>
+<section class="resource-section"><div class="section-head"><div><p class="eyebrow">02 / DEFENSIVE WORKFLOWS</p><h2>From evidence to action</h2></div></div><div class="resource-grid">
+<a class="resource-card" href="/revocations/"><span class="resource-icon">◎</span><span class="filter-label">TRUST STATE</span><h3>Revocation evidence</h3><p>Review the upstream release, certificate types and security-version metadata without conflating them with raw file hashes.</p><span class="arrow">Explore revocations →</span></a>
+<a class="resource-card" href="/detections/"><span class="resource-icon">⌁</span><span class="filter-label">INVENTORY & MONITOR</span><h3>Defensive resources</h3><p>Use separately typed digest feeds, existing monitoring configurations and vendor guidance in your environment.</p><span class="arrow">Get resources →</span></a>
+<a class="resource-card" href="/api/"><span class="resource-icon">⌘</span><span class="filter-label">INTEGRATE</span><h3>API &amp; exports</h3><p>Use stable JSON/CSV paths and deterministic static feeds in your workflows, with clear data provenance.</p><span class="arrow">Explore the API →</span></a>
+</div></section>
+</Base>

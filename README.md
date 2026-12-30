@@ -1,106 +1,45 @@
-# Bootloaders.io - Tracking and Cataloging Malicious Bootloaders 🚀
+# Bootloaders.io
 
-![CI build](https://github.com/magicsword-io/Bootloaders/actions/workflows/validate.yml/badge.svg)
+Bootloaders.io is a community-maintained catalog of published bootloader-image revocations and documented boot threats. It supports defensive inventory, monitoring and research with stable catalog records, typed digest evidence, and source provenance.
 
-Welcome to Bootloaders.io, an open-source project that brings together known malicious Bootloaders for various operating systems in one comprehensive repository. Our mission is to empower organizations of all sizes with the knowledge and tools to understand and address bootloader-related security risks, making their systems safer and more reliable.
+A revocation is **not** proof that an image is malicious. PE Authenticode SHA-256 digests are **not** raw file SHA-256 hashes. The catalog preserves the distinction; unknown hashes are not inferred.
 
-## Key Features
+## Explore
 
-- An extensive and well-organized collection of known malicious Bootloaders
-- Continuously updated with the latest information on bootloader threats
-- Easy-to-navigate categories and indices for quick access to relevant information
-- Seamless integration with Sigma for proactive defense using hash prevention
+The production site is [bootloaders.io](https://www.bootloaders.io/). The Astro migration in this checkout is a **local review build** until approved and deployed.
 
-## How Bootloaders.io Can Help Your Organization
+- **Image catalog:** stable UUID detail pages, architecture and classification filters, hash evidence, full static directory.
+- **Revocation intelligence:** canonical Microsoft Secure Boot Objects provenance and separately represented image, certificate and security-version evidence.
+- **Defensive resources:** separately typed digest lists and existing monitoring resources. Review source evidence and validate compatibility in your environment.
+- **API:** legacy `/api/bootloaders.json` and `/api/bootloaders.csv` plus `/api/drivers.json` and `/api/drivers.csv` aliases remain available. Unknown digest fields are null in JSON and empty in CSV. The legacy command field remains present for structural compatibility, without republishing execution examples.
 
-- Enhance visibility into malicious Bootloaders within your infrastructure, fostering a stronger security posture
-- Stay ahead of the curve by being informed about the latest bootloader-related threats
-- Swiftly identify and address risks associated with Bootloaders, minimizing potential damages
-- Leverage compatibility with Sigma to proactively block known malicious Bootloaders by hash
+## Source data
 
-## Getting Started
+Catalog records live in `yaml/`. The UEFI Forum refers readers to Microsoft's [Secure Boot Objects repository](https://github.com/microsoft/secureboot_objects) as the canonical source. The pinned upstream snapshot retains its attribution and license. See [data/README.md](data/README.md) for import, reconciliation, provenance, tests and refresh guidance.
 
-To begin your journey with Bootloaders.io, simply check out the [Bootloaders.io](https://Bootloaders.io/) site or clone the repository and explore the wealth of information available in the categorized directories. We've designed the site to help you easily find the insights you need to protect your systems from malicious Bootloaders.
+## Build and review the Astro site
 
-## Support 📞
+Use Node 24 (minimum 22.19) and npm:
 
-Please use the [GitHub issue tracker](https://github.com/magicsword-io/Bootloaders/issues) to submit bugs or request features.
-
-## 🤝 Contributing & Making PRs
-
-Stay engaged with the Bootloaders.io community by regularly checking for updates and contributing to the project. Your involvement will help ensure the project remains up-to-date and even more valuable to others.
-
-Join us in our quest to create a safer and more secure digital environment for organizations everywhere. With Bootloaders.io by your side, you'll be well-equipped to tackle bootloader-related security risks and confidently navigate the ever-evolving cyber landscape.
-
-If you'd like to contribute, please follow these steps:
-
-1. Fork the repository
-2. Create a new branch for your changes
-3. Make your changes and commit them to your branch
-4. Push your changes to your fork
-5. Open a Pull Request (PR) against the upstream repository
-
-For more detailed instructions, please refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file. To create a new YAML file for a bootloader, use the provided [YML-Template](YML-Template.yml).
-
-## 🚨 Sigma and Sysmon Detection
-
-Bootloaders.io provides comprehensive Sigma and Sysmon detection rules to help you effectively detect potential threats. To explore these rules in detail, navigate to the [sigma](detections/sigma/) and [sysmon](detections/sysmon/) directories under the detection folder.
-
-Happy hunting! 🕵️‍♂️
-
-## 🔎 Bootloader Atomic Testing and Inventory
-
-Atomic Testing with a PowerShell bootloader utility courtesy of [@MHaggis] may be found [here](https://github.com/MHaggis/notes/blob/master/utilities/theBoots.ps1), that assists with modifying the registry related to Bootloaders on the endpoint. 
-
-If using Splunk or another method of inventory, a Splunk Scripted Inputs may be used from [here](https://gist.github.com/MHaggis/26518cd2844b0e03de6126660bb45707). 
-
-Want to view your Boots? Simple as this:
-
-`bcdedit /enum /v`
-
-## 🏗️ Building and Testing Locally
-
-### Requirements
-
-* [Python 3.10](https://www.python.org/downloads/)
-* [Poetry](https://python-poetry.org/docs/#installation)
-* [Golang](https://go.dev/dl/)
-* [Hugo](https://gohugo.io/)
-
-### Steps to Build and Test Locally
-
-1. Clone the repository:
-
-```
-git clone https://github.com/magicsword-io/Bootloaders.git
+```sh
+npm ci --prefix website
+npm run build --prefix website
+npm run verify:build --prefix website
+npm run preview --prefix website -- --host 127.0.0.1
 ```
 
-2. Change to the project directory:
+The site builds into `website/dist/`. See [website/README.md](website/README.md) for details. The former Hugo implementation and generated detail pages in `bootloaders.io/` remain historical during the migration; they are no longer the Astro build's rendering source. The compatibility JSON/CSV copies in the legacy API directory are refreshed for downstream consumers.
 
-```
-cd Bootloaders
-```
+## CI and publishing
 
-3. Install dependencies:
+Catalog and Astro checks run for changes and PRs. The upstream revocation watch reports differences for review, without committing unreviewed updates. The deployment workflow is independent and requires a manual dispatch from the reviewed `main` branch and the GitHub Pages environment. The metadata release workflow creates a review artifact, not a live release.
 
-```
-poetry install
-```
+No production publishing or PR submission happens as part of a local build.
 
-4. Activate the virtual environment:
+## Contributing
 
-```
-poetry shell
-```
+We welcome community corrections, evidence and defensive research. Open an [issue](https://github.com/magicsword-io/bootloaders/issues) or contribute via the [contribution guide](CONTRIBUTING.md). Please include a credible source, relevant dates and distinction between raw and PE digest fields; never invent missing sample hashes.
 
-5. Build the site using the files under the /yaml folder:
+## License
 
-```
-python bin/site.py
-```
-
-6. Run the website locally:
-
-```
-cd Bootloaders.io && hugo serve
-```
+The project is Apache 2.0. Upstream Microsoft Secure Boot Objects data retains its separate BSD-2-Clause-Patent license and attribution; see the bundled upstream license and source metadata.
