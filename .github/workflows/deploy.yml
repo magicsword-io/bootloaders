@@ -1,6 +1,8 @@
 name: Deploy Astro Site
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate catalog and run regression tests
+        run: |
+          python -m pip install PyYAML==6.0.2 Jinja2==3.1.6 jsonschema==4.23.0
+          python bin/validate.py
+          python -m unittest discover -s tests -v
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
