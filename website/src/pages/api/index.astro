@@ -7,8 +7,10 @@ const feeds=[
 ['/api/bootloaders.csv','Catalog CSV','Compatibility columns, including both raw and PE digest fields.'],
 ['/api/drivers.json','Legacy drivers JSON alias','Same bootloader catalog for existing integrations.'],
 ['/api/drivers.csv','Legacy drivers CSV alias','Same bootloader CSV for existing integrations.'],
-['/api/catalog.json','Compact catalog index','Search metadata and separately typed digests.'],
+['/api/catalog.json','Compact catalog index','Canonical catalog metadata and separately typed digests.'],
+['/api/explorer.json','Unified search index','Canonical catalog and historical-only PE digests; explicit kind and historical evidence fields. Research lookup, not an enforcement feed.'],
 ['/api/revocations.json','Revocation metadata','Pinned source, certificate and security-version metadata.'],
+['/api/historical-skusipolicy.json','Historical Windows policy research','Community-reported historical PE digests, separate from current DBX and raw-file hash feeds.'],
 ['/api/hashes/flat-sha256.txt','Raw SHA-256','Full-file hashes; no unknown or inferred values.'],
 ['/api/hashes/pe-authenticode-sha256.txt','PE Authenticode SHA-256','Separate PE image digests.'],
 ];

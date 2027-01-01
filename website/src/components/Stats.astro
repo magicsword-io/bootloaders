@@ -1,5 +1,6 @@
 ---
 import entries from '../generated/catalog.json';
+import historical from '../generated/historical-skusipolicy.json';
 const total=entries.length;
 const raw=entries.filter(e=>e.fileHashes.length).length;
 const noRawSha256=entries.filter(e=>!e.fileHashes.length).length;
@@ -7,8 +8,8 @@ const classes=Object.entries(entries.reduce<Record<string,number>>((acc,e)=>(acc
 const top=classes.slice(0,5);
 ---
 <section class="metrics" aria-label="Catalog metrics">
- <div class="metric"><span class="filter-label">CATALOG RECORDS</span><strong>{total.toLocaleString()}</strong><p>Unique published IDs</p></div>
- <div class="metric"><span class="filter-label">RAW SHA-256</span><strong>{raw.toLocaleString()}</strong><p>Records with full-file hashes</p><div class="meter"><i style={'width:'+(raw/total*100)+'%'}></i></div></div>
- <div class="metric"><span class="filter-label">NO RAW SHA-256</span><strong>{noRawSha256.toLocaleString()}</strong><p>Records without raw SHA-256</p><div class="meter alt"><i style={'width:'+(noRawSha256/total*100)+'%'}></i></div></div>
- <div class="metric arch-metric"><span class="filter-label">ARCHITECTURES</span><div class="architecture-bars">{top.map(([arch,n])=><div><span>{arch}</span><i style={'--bar:'+(n/total*100)+'%'}></i><b>{n}</b></div>)}</div></div>
+ <div class="metric"><span class="filter-label">SEARCHABLE ENTRIES</span><strong>{historical.searchableCount.toLocaleString('en-US')}</strong><p>{total.toLocaleString('en-US')} catalog + {historical.historicalOnlyCount.toLocaleString('en-US')} historical only</p></div>
+ <div class="metric"><span class="filter-label">RAW SHA-256</span><strong>{raw.toLocaleString()}</strong><p>Catalog records with full-file hashes</p><div class="meter"><i style={'width:'+(raw/total*100)+'%'}></i></div></div>
+ <div class="metric"><span class="filter-label">NO RAW SHA-256</span><strong>{noRawSha256.toLocaleString()}</strong><p>Catalog records without raw SHA-256</p><div class="meter alt"><i style={'width:'+(noRawSha256/total*100)+'%'}></i></div></div>
+ <div class="metric arch-metric"><span class="filter-label">CATALOG ARCHITECTURES</span><div class="architecture-bars">{top.map(([arch,n])=><div><span>{arch}</span><i style={'--bar:'+(n/total*100)+'%'}></i><b>{n}</b></div>)}</div></div>
 </section>

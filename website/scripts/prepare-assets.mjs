@@ -2,6 +2,7 @@ import { readFile, readdir, mkdir, writeFile, cp, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { loadHistoricalSkuSiPolicy } from './historical-skusipolicy.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const root=resolve(here,'../..');
@@ -60,6 +61,30 @@ const snapshot={source:revocations.source??null,certificates:revocations.certifi
 const rows=entries.map(({record,...summary})=>summary);
 await writeFile(join(generated,'catalog.json'),JSON.stringify(entries));
 await writeFile(join(generated,'revocations.json'),JSON.stringify(snapshot));
+const historical=await loadHistoricalSkuSiPolicy(root,revocations,entries);
+const historicalById=new Map();
+for(const record of historical.records)for(const id of record.catalogIds){
+  if(!historicalById.has(id))historicalById.set(id,[]);
+  historicalById.get(id).push(record.authenticodeSha256);
+}
+const historicalOnly=historical.records.filter(r=>!r.catalogIds.length);
+const explorer=[
+  ...rows.map(r=>({...r,kind:'catalog',historicalPeDigests:historicalById.get(r.id)??[]})),
+  ...historicalOnly.map(r=>({
+    kind:'historical',id:null,name:r.authenticodeSha256,vendor:null,
+    classification:'Historical policy',architecture:'Unknown',date:'',dateKind:'Reported 2023–24',
+    fileHashes:[],fileSha1s:[],fileMd5s:[],peHashes:[r.authenticodeSha256],
+    hashes:[r.authenticodeSha256],historicalPeDigests:[r.authenticodeSha256],
+    inPinnedDbx:r.inPinnedDbx,description:'Community-reported historical Windows SkuSiPolicy PE digest; signed policy not independently verified.',
+    cves:[],tags:['Windows','SkuSiPolicy','historical policy']
+  }))
+];
+await writeFile(join(generated,'historical-skusipolicy.json'),JSON.stringify({
+  source:historical.source,counts:historical.counts,dbxRelease:historical.dbxRelease,
+  historicalOnlyCount:historicalOnly.length,searchableCount:explorer.length,overlapCatalogRecords:historicalById.size
+}));
+await writeFile(join(api,'explorer.json'),JSON.stringify(explorer));
+await writeFile(join(api,'historical-skusipolicy.json'),JSON.stringify(historical,null,2)+'\n');
 await writeFile(join(api,'catalog.json'),JSON.stringify(rows));
 const legacy=entries.map(e=>e.record);
 const json=JSON.stringify(legacy,null,2)+'\n';
