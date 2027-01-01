@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import rev from '../generated/revocations.json';
 const {title='Bootloaders.io — Know what your firmware trusts',description='A community catalog of revoked bootloader images and other documented boot threats for defensive inventory and monitoring.'}=Astro.props;
 const pathname=Astro.url.pathname;
@@ -19,6 +20,7 @@ const repo='https://github.com/magicsword-io/bootloaders';
 <script is:inline>
 try{const stored=localStorage.getItem('bootloaders-theme');if(stored)document.documentElement.dataset.theme=stored;}catch{}
 </script>
+<Analytics />
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>

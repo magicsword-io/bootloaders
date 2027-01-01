@@ -1,0 +1,36 @@
+<!-- Restore the existing Hugo GA4 stream; no custom events or new destination. -->
+<script is:inline data-bootloaders-analytics>
+(() => {
+  const id = 'G-9F510YT8DQ';
+  // Never send traffic from local builds, previews, or search deep links.
+  // GA4 enhanced measurement can otherwise capture URL query parameters.
+  if (location.origin !== 'https://www.bootloaders.io' ||
+      location.search || location.hash ||
+      navigator.globalPrivacyControl === true ||
+      navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  let referrer = '';
+  if (document.referrer) {
+    try {
+      const source = new URL(document.referrer);
+      if (source.search || source.hash) return;
+      referrer = source.origin;
+    } catch { return; }
+  }
+  if (document.querySelector('script[data-bootloaders-ga-loader]')) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', id, {
+    page_location: location.origin + location.pathname,
+    page_referrer: referrer,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  tag.referrerPolicy = 'origin';
+  tag.setAttribute('data-bootloaders-ga-loader', '');
+  document.head.appendChild(tag);
+})();
+</script>

@@ -9,7 +9,7 @@
     "dev": "npm run prepare:assets && astro dev",
     "build": "npm run prepare:assets && astro build",
     "preview": "astro preview",
-    "verify:build": "node scripts/verify-build.mjs"
+    "verify:build": "node scripts/verify-build.mjs && node scripts/verify-analytics.mjs"
   },
   "dependencies": {"astro": "7.3.2", "yaml": "2.9.1"}
 }
